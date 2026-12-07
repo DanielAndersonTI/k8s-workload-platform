@@ -1,0 +1,388 @@
+
+===== estado inicial =====
+No resources found
+estado 2026-12-07T16:15:41Z
+--- hpa
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+
+===== cpu-workload politica=a taxa=8rps duracao=180s size=10 =====
+horizontalpodautoscaler.autoscaling/cpu-workload-hpa-a created
+t=015s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 0%/60% 2 4 2 30s
+        pods: 2
+t=030s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 20%/60% 2 4 2 45s
+        pods: 2
+t=045s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 20%/60% 2 4 2 61s
+        pods: 2
+t=060s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 20%/60% 2 4 2 76s
+        pods: 2
+t=075s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 20%/60% 2 4 2 91s
+        pods: 2
+t=090s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 112%/60% 2 4 2 107s
+        pods: 4
+t=105s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 112%/60% 2 4 4 2m2s
+        pods: 4
+t=120s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 112%/60% 2 4 4 2m17s
+        pods: 4
+t=135s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 112%/60% 2 4 4 2m32s
+        pods: 4
+t=150s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 74%/60% 2 4 4 2m48s
+        pods: 4
+t=165s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 74%/60% 2 4 4 3m3s
+        pods: 4
+resumo url=http://127.0.0.1:8000/work?size=10 rate=8.00 workers=8 duracao_s=180.0 requisicoes=1440 erros=0 rejeitados_503=0 rps=7.99 p50_ms=143.17 p95_ms=370.67 p99_ms=489.45 max_ms=604.33
+t=180s hpa: cpu-workload-hpa-a Deployment/cpu-workload cpu: 74%/60% 2 4 4 3m18s
+        pods: 4
+Name:                                                  cpu-workload-hpa-a
+Namespace:                                             workloads
+Labels:                                                app.kubernetes.io/name=cpu-workload
+                                                       app.kubernetes.io/part-of=workload-platform
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 07 Dec 2026 16:15:42 +0000
+Reference:                                             Deployment/cpu-workload
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  74% (186m) / 60%
+Min replicas:                                          2
+Max replicas:                                          4
+Deployment pods:                                       4 current / 4 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+  ScaledToZero    False   NotScaledToZero     the HPA controller did not scale the workload to zero
+Events:
+  Type    Reason             Age   From                       Message
+  ----    ------             ----  ----                       -------
+  Normal  SuccessfulRescale  94s   horizontal-pod-autoscaler  New size: 4; reason: cpu resource utilization (percentage of request) above target
+horizontalpodautoscaler.autoscaling "cpu-workload-hpa-a" deleted from workloads namespace
+deployment.apps/cpu-workload scaled
+estado 2026-12-07T16:19:21Z
+--- hpa
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+
+===== cpu-workload politica=b taxa=8rps duracao=180s size=10 =====
+horizontalpodautoscaler.autoscaling/cpu-workload-hpa-b created
+t=015s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 44%/120% 2 4 2 30s
+        pods: 2
+t=030s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 44%/120% 2 4 2 45s
+        pods: 2
+t=045s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 51%/120% 2 4 2 60s
+        pods: 2
+t=060s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 51%/120% 2 4 2 76s
+        pods: 2
+t=075s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 51%/120% 2 4 2 91s
+        pods: 2
+t=090s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 51%/120% 2 4 2 106s
+        pods: 2
+t=105s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 116%/120% 2 4 2 2m2s
+        pods: 2
+t=120s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 116%/120% 2 4 2 2m17s
+        pods: 2
+t=135s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 116%/120% 2 4 2 2m32s
+        pods: 2
+t=150s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 116%/120% 2 4 2 2m48s
+        pods: 2
+t=165s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 119%/120% 2 4 2 3m3s
+        pods: 2
+resumo url=http://127.0.0.1:8000/work?size=10 rate=8.00 workers=8 duracao_s=180.0 requisicoes=1440 erros=0 rejeitados_503=0 rps=8.00 p50_ms=236.10 p95_ms=460.00 p99_ms=563.25 max_ms=648.05
+t=180s hpa: cpu-workload-hpa-b Deployment/cpu-workload cpu: 119%/120% 2 4 2 3m18s
+        pods: 2
+Name:                                                  cpu-workload-hpa-b
+Namespace:                                             workloads
+Labels:                                                app.kubernetes.io/name=cpu-workload
+                                                       app.kubernetes.io/part-of=workload-platform
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 07 Dec 2026 16:19:22 +0000
+Reference:                                             Deployment/cpu-workload
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  119% (298m) / 120%
+Min replicas:                                          2
+Max replicas:                                          4
+Behavior:
+  Scale Up:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 30 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 50  Period: 60 seconds
+Deployment pods:       2 current / 2 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:           <none>
+horizontalpodautoscaler.autoscaling "cpu-workload-hpa-b" deleted from workloads namespace
+deployment.apps/cpu-workload scaled
+estado 2026-12-07T16:23:01Z
+--- hpa
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+
+===== memory-workload politica=a taxa=8rps duracao=180s size=32 =====
+horizontalpodautoscaler.autoscaling/memory-workload-hpa-a created
+t=015s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 0%/60% 2 4 2 31s
+        pods: 2
+t=030s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 0%/60% 2 4 2 46s
+        pods: 2
+t=045s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 0%/60% 2 4 2 61s
+        pods: 2
+t=060s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 84%/60% 2 4 2 76s
+        pods: 3
+t=075s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 84%/60% 2 4 3 92s
+        pods: 3
+t=090s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 84%/60% 2 4 3 107s
+        pods: 3
+t=105s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 84%/60% 2 4 3 2m2s
+        pods: 3
+t=120s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 69%/60% 2 4 3 2m18s
+        pods: 3
+t=135s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 69%/60% 2 4 3 2m33s
+        pods: 3
+t=150s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 69%/60% 2 4 3 2m48s
+        pods: 3
+t=165s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 69%/60% 2 4 3 3m4s
+        pods: 3
+resumo url=http://127.0.0.1:8001/work?size=32 rate=8.00 workers=8 duracao_s=180.0 requisicoes=1440 erros=0 rejeitados_503=0 rps=8.00 p50_ms=148.46 p95_ms=306.65 p99_ms=382.85 max_ms=442.94
+t=180s hpa: memory-workload-hpa-a Deployment/memory-workload cpu: 58%/60% 2 4 3 3m19s
+        pods: 3
+Name:                                                  memory-workload-hpa-a
+Namespace:                                             workloads
+Labels:                                                app.kubernetes.io/name=memory-workload
+                                                       app.kubernetes.io/part-of=workload-platform
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 07 Dec 2026 16:23:01 +0000
+Reference:                                             Deployment/memory-workload
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  58% (146m) / 60%
+Min replicas:                                          2
+Max replicas:                                          4
+Deployment pods:                                       3 current / 3 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+  ScaledToZero    False   NotScaledToZero     the HPA controller did not scale the workload to zero
+Events:
+  Type    Reason             Age   From                       Message
+  ----    ------             ----  ----                       -------
+  Normal  SuccessfulRescale  2m3s  horizontal-pod-autoscaler  New size: 3; reason: cpu resource utilization (percentage of request) above target
+horizontalpodautoscaler.autoscaling "memory-workload-hpa-a" deleted from workloads namespace
+deployment.apps/memory-workload scaled
+estado 2026-12-07T16:26:41Z
+--- hpa
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+
+===== memory-workload politica=b taxa=8rps duracao=180s size=32 =====
+horizontalpodautoscaler.autoscaling/memory-workload-hpa-b created
+t=015s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 59%/120% 2 4 2 30s
+        pods: 2
+t=030s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 16%/120% 2 4 2 46s
+        pods: 2
+t=045s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 16%/120% 2 4 2 61s
+        pods: 2
+t=060s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 16%/120% 2 4 2 76s
+        pods: 2
+t=075s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 16%/120% 2 4 2 92s
+        pods: 2
+t=090s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 90%/120% 2 4 2 107s
+        pods: 2
+t=105s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 90%/120% 2 4 2 2m2s
+        pods: 2
+t=120s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 90%/120% 2 4 2 2m17s
+        pods: 2
+t=135s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 90%/120% 2 4 2 2m33s
+        pods: 2
+t=150s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 94%/120% 2 4 2 2m48s
+        pods: 2
+t=165s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 94%/120% 2 4 2 3m3s
+        pods: 2
+resumo url=http://127.0.0.1:8001/work?size=32 rate=8.00 workers=8 duracao_s=180.0 requisicoes=1440 erros=1 rejeitados_503=1 rps=7.99 p50_ms=164.08 p95_ms=313.51 p99_ms=380.33 max_ms=1240.36
+t=180s hpa: memory-workload-hpa-b Deployment/memory-workload cpu: 94%/120% 2 4 2 3m19s
+        pods: 2
+Name:                                                  memory-workload-hpa-b
+Namespace:                                             workloads
+Labels:                                                app.kubernetes.io/name=memory-workload
+                                                       app.kubernetes.io/part-of=workload-platform
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 07 Dec 2026 16:26:41 +0000
+Reference:                                             Deployment/memory-workload
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  94% (235m) / 120%
+Min replicas:                                          2
+Max replicas:                                          4
+Behavior:
+  Scale Up:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 30 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 50  Period: 60 seconds
+Deployment pods:       2 current / 2 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:           <none>
+horizontalpodautoscaler.autoscaling "memory-workload-hpa-b" deleted from workloads namespace
+deployment.apps/memory-workload scaled
+estado 2026-12-07T16:30:20Z
+--- hpa
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+
+===== io-workload politica=a taxa=20rps duracao=180s size=1024 =====
+horizontalpodautoscaler.autoscaling/io-workload-hpa-a created
+t=015s hpa: io-workload-hpa-a Deployment/io-workload cpu: 1%/60% 2 6 2 30s
+        pods: 2
+t=030s hpa: io-workload-hpa-a Deployment/io-workload cpu: 1%/60% 2 6 2 45s
+        pods: 2
+t=045s hpa: io-workload-hpa-a Deployment/io-workload cpu: 37%/60% 2 6 2 61s
+        pods: 2
+t=060s hpa: io-workload-hpa-a Deployment/io-workload cpu: 37%/60% 2 6 2 76s
+        pods: 2
+t=075s hpa: io-workload-hpa-a Deployment/io-workload cpu: 37%/60% 2 6 2 91s
+        pods: 2
+t=090s hpa: io-workload-hpa-a Deployment/io-workload cpu: 37%/60% 2 6 2 107s
+        pods: 2
+t=105s hpa: io-workload-hpa-a Deployment/io-workload cpu: 66%/60% 2 6 2 2m2s
+        pods: 2
+t=120s hpa: io-workload-hpa-a Deployment/io-workload cpu: 66%/60% 2 6 2 2m17s
+        pods: 2
+t=135s hpa: io-workload-hpa-a Deployment/io-workload cpu: 66%/60% 2 6 2 2m33s
+        pods: 2
+t=150s hpa: io-workload-hpa-a Deployment/io-workload cpu: 66%/60% 2 6 2 2m48s
+        pods: 2
+t=165s hpa: io-workload-hpa-a Deployment/io-workload cpu: 64%/60% 2 6 2 3m3s
+        pods: 2
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=20.00 workers=8 duracao_s=180.0 requisicoes=3600 erros=0 rejeitados_503=0 rps=19.98 p50_ms=15.35 p95_ms=27.56 p99_ms=37.33 max_ms=54.32
+t=180s hpa: io-workload-hpa-a Deployment/io-workload cpu: 64%/60% 2 6 2 3m19s
+        pods: 2
+Name:                                                  io-workload-hpa-a
+Namespace:                                             workloads
+Labels:                                                app.kubernetes.io/name=io-workload
+                                                       app.kubernetes.io/part-of=workload-platform
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 07 Dec 2026 16:30:21 +0000
+Reference:                                             Deployment/io-workload
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  64% (64m) / 60%
+Min replicas:                                          2
+Max replicas:                                          6
+Deployment pods:                                       2 current / 2 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:           <none>
+horizontalpodautoscaler.autoscaling "io-workload-hpa-a" deleted from workloads namespace
+deployment.apps/io-workload scaled
+estado 2026-12-07T16:34:00Z
+--- hpa
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+
+===== io-workload politica=b taxa=20rps duracao=180s size=1024 =====
+horizontalpodautoscaler.autoscaling/io-workload-hpa-b created
+t=015s hpa: io-workload-hpa-b Deployment/io-workload cpu: 35%/120% 2 6 2 30s
+        pods: 2
+t=030s hpa: io-workload-hpa-b Deployment/io-workload cpu: 35%/120% 2 6 2 45s
+        pods: 2
+t=045s hpa: io-workload-hpa-b Deployment/io-workload cpu: 35%/120% 2 6 2 61s
+        pods: 2
+t=060s hpa: io-workload-hpa-b Deployment/io-workload cpu: 55%/120% 2 6 2 76s
+        pods: 2
+t=075s hpa: io-workload-hpa-b Deployment/io-workload cpu: 55%/120% 2 6 2 91s
+        pods: 2
+t=090s hpa: io-workload-hpa-b Deployment/io-workload cpu: 55%/120% 2 6 2 107s
+        pods: 2
+t=105s hpa: io-workload-hpa-b Deployment/io-workload cpu: 55%/120% 2 6 2 2m2s
+        pods: 2
+t=120s hpa: io-workload-hpa-b Deployment/io-workload cpu: 63%/120% 2 6 2 2m17s
+        pods: 2
+t=135s hpa: io-workload-hpa-b Deployment/io-workload cpu: 63%/120% 2 6 2 2m32s
+        pods: 2
+t=150s hpa: io-workload-hpa-b Deployment/io-workload cpu: 63%/120% 2 6 2 2m48s
+        pods: 2
+t=165s hpa: io-workload-hpa-b Deployment/io-workload cpu: 63%/120% 2 6 2 3m3s
+        pods: 2
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=20.00 workers=8 duracao_s=180.0 requisicoes=3600 erros=0 rejeitados_503=0 rps=19.98 p50_ms=15.21 p95_ms=31.09 p99_ms=39.39 max_ms=53.83
+t=180s hpa: io-workload-hpa-b Deployment/io-workload cpu: 61%/120% 2 6 2 3m18s
+        pods: 2
+Name:                                                  io-workload-hpa-b
+Namespace:                                             workloads
+Labels:                                                app.kubernetes.io/name=io-workload
+                                                       app.kubernetes.io/part-of=workload-platform
+Annotations:                                           <none>
+CreationTimestamp:                                     Mon, 07 Dec 2026 16:34:01 +0000
+Reference:                                             Deployment/io-workload
+Metrics:                                               ( current / target )
+  resource cpu on pods  (as a percentage of request):  61% (61m) / 120%
+Min replicas:                                          2
+Max replicas:                                          6
+Behavior:
+  Scale Up:
+    Stabilization Window: 60 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Pods  Value: 1  Period: 30 seconds
+  Scale Down:
+    Stabilization Window: 120 seconds
+    Select Policy: Max
+    Policies:
+      - Type: Percent  Value: 50  Period: 60 seconds
+Deployment pods:       2 current / 2 desired
+Conditions:
+  Type            Status  Reason              Message
+  ----            ------  ------              -------
+  AbleToScale     True    ReadyForNewScale    recommended size matches current size
+  ScalingActive   True    ValidMetricFound    the HPA was able to successfully calculate a replica count from cpu resource utilization (percentage of request)
+  ScalingLimited  False   DesiredWithinRange  the desired count is within the acceptable range
+Events:           <none>
+horizontalpodautoscaler.autoscaling "io-workload-hpa-b" deleted from workloads namespace
+deployment.apps/io-workload scaled
+estado 2026-12-07T16:37:40Z
+--- hpa
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+
+===== estado final =====
+estado 2026-12-07T16:37:41Z
+--- hpa
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2

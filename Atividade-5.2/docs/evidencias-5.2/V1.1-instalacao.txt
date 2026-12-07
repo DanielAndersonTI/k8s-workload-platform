@@ -1,0 +1,73 @@
+origem: https://raw.githubusercontent.com/kubernetes/autoscaler/vertical-pod-autoscaler-1.8.1/vertical-pod-autoscaler
+destino: /home/ubuntu/a52/vpa-1.8.1
+checksums:
+2916e9b8e0699375ed8eca8af81e00c5a8cf9d68a70b4796e24d43794838d623  deploy/vpa-v1-crd-gen.yaml
+be4cb1fe23b69034092f364509a77bd88b81241400d921a54bf4763a33931eaf  deploy/vpa-rbac.yaml
+7f3e20844efe99b65f8ac3f68e0acbb8771ec49c4b811b599dbf8a80a319f926  deploy/updater-deployment.yaml
+a823b924c7f1cf3e8b533618a6c904fc624cb5a75922c075ed679e3410505ed6  deploy/recommender-deployment.yaml
+7dc0f5a63a2b1973ae779a87f779a8350d92607a3adcf43ba38c8ca4e0a31fd9  deploy/admission-controller-deployment.yaml
+1e1262ecb7faa2169946a26e50eacb9fa723fe21f39b26288f55e913c9e2fdff  deploy/admission-controller-service.yaml
+27277ddca0ade7ecd5686d3bdb265825b7ee2b544d7b0b27a0fbd647a5e21c27  hack/vpa-process-yaml.sh
+fbdc42c539603b3e4809e7cef38512d6a163fdebfa29cec06def20d4704ceade  hack/vpa-process-yamls.sh
+c5fb592edbc4f19376720fa7f973082130ea97bb7c225b0dd84eac800832e8fb  pkg/admission-controller/gencerts.sh
+
+aplicando os CRDs
+customresourcedefinition.apiextensions.k8s.io/verticalpodautoscalercheckpoints.autoscaling.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/verticalpodautoscalers.autoscaling.k8s.io created
+customresourcedefinition.apiextensions.k8s.io/verticalpodautoscalers.autoscaling.k8s.io condition met
+customresourcedefinition.apiextensions.k8s.io/verticalpodautoscalercheckpoints.autoscaling.k8s.io condition met
+
+aplicando os componentes
+customresourcedefinition.apiextensions.k8s.io/verticalpodautoscalercheckpoints.autoscaling.k8s.io unchanged
+customresourcedefinition.apiextensions.k8s.io/verticalpodautoscalers.autoscaling.k8s.io unchanged
+clusterrole.rbac.authorization.k8s.io/system:metrics-reader created
+clusterrole.rbac.authorization.k8s.io/system:vpa-actor created
+clusterrole.rbac.authorization.k8s.io/system:vpa-status-actor created
+clusterrole.rbac.authorization.k8s.io/system:vpa-checkpoint-actor created
+clusterrole.rbac.authorization.k8s.io/system:evictioner created
+clusterrole.rbac.authorization.k8s.io/system:vpa-updater-in-place created
+clusterrolebinding.rbac.authorization.k8s.io/system:vpa-updater-in-place-binding created
+clusterrolebinding.rbac.authorization.k8s.io/system:metrics-reader created
+clusterrolebinding.rbac.authorization.k8s.io/system:vpa-actor created
+clusterrolebinding.rbac.authorization.k8s.io/system:vpa-status-actor created
+clusterrolebinding.rbac.authorization.k8s.io/system:vpa-checkpoint-actor created
+clusterrole.rbac.authorization.k8s.io/system:vpa-target-reader created
+clusterrolebinding.rbac.authorization.k8s.io/system:vpa-target-reader-binding created
+clusterrolebinding.rbac.authorization.k8s.io/system:vpa-evictioner-binding created
+serviceaccount/vpa-admission-controller created
+serviceaccount/vpa-recommender created
+serviceaccount/vpa-updater created
+clusterrole.rbac.authorization.k8s.io/system:vpa-admission-controller created
+clusterrolebinding.rbac.authorization.k8s.io/system:vpa-admission-controller created
+clusterrole.rbac.authorization.k8s.io/system:vpa-status-reader created
+clusterrolebinding.rbac.authorization.k8s.io/system:vpa-status-reader-binding created
+role.rbac.authorization.k8s.io/system:leader-locking-vpa-updater created
+rolebinding.rbac.authorization.k8s.io/system:leader-locking-vpa-updater created
+role.rbac.authorization.k8s.io/system:leader-locking-vpa-recommender created
+rolebinding.rbac.authorization.k8s.io/system:leader-locking-vpa-recommender created
+deployment.apps/vpa-updater created
+deployment.apps/vpa-recommender created
+Generating certs for the VPA Admission Controller in /tmp/vpa-certs.
+Certificate request self-signature ok
+subject=CN = vpa-webhook.kube-system.svc
+Uploading certs to the cluster.
+secret/vpa-tls-certs created
+Deleting /tmp/vpa-certs.
+service/vpa-webhook created
+deployment.apps/vpa-admission-controller created
+service/vpa-webhook unchanged
+
+aguardando os deployments
+Waiting for deployment "vpa-admission-controller" rollout to finish: 0 of 1 updated replicas are available...
+deployment "vpa-admission-controller" successfully rolled out
+deployment "vpa-recommender" successfully rolled out
+deployment "vpa-updater" successfully rolled out
+
+NAME                                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS             IMAGES                                                                                                                         SELECTOR
+deployment.apps/vpa-admission-controller   1/1     1            1           10s   admission-controller   registry.k8s.io/autoscaling/vpa-admission-controller:1.8.1                                                                     app=vpa-admission-controller
+deployment.apps/vpa-recommender            1/1     1            1           11s   recommender            registry.k8s.io/autoscaling/vpa-recommender:1.8.1                                                                              app=vpa-recommender
+deployment.apps/vpa-updater                1/1     1            1           11s   updater                registry.k8s.io/autoscaling/vpa-updater:1.8.1                                                                                  app=vpa-updater
+NAME                                            READY   STATUS    RESTARTS       AGE   IP             NODE       NOMINATED NODE   READINESS GATES
+pod/vpa-admission-controller-54bf55d747-lkt78   1/1     Running   0              10s   10.244.0.12    minikube   <none>           <none>
+pod/vpa-recommender-785f59768d-zx5k4            1/1     Running   0              11s   10.244.0.11    minikube   <none>           <none>
+pod/vpa-updater-7d644d7885-hlqgf                1/1     Running   0              11s   10.244.0.10    minikube   <none>           <none>

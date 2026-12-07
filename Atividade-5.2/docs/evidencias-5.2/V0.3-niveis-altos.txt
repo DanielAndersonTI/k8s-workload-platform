@@ -1,0 +1,50 @@
+
+===== cpu size=10 rate=45rps workers=8 duracao=120s =====
+inicio 2026-12-07T15:30:14Z
+--- top em 60s
+cpu-workload-76bb8bf7c6-58drm   1m    19Mi   
+cpu-workload-76bb8bf7c6-j8rnc   1m    19Mi   
+--- top em 90s
+cpu-workload-76bb8bf7c6-58drm   709m   26Mi   
+cpu-workload-76bb8bf7c6-j8rnc   665m   28Mi   
+--- top em 115s
+cpu-workload-76bb8bf7c6-58drm   709m   26Mi   
+cpu-workload-76bb8bf7c6-j8rnc   665m   28Mi   
+resumo url=http://127.0.0.1:8000/work?size=10 rate=45.00 workers=8 duracao_s=120.0 requisicoes=3024 erros=0 rejeitados_503=0 rps=25.12 p50_ms=270.52 p95_ms=619.60 p99_ms=726.05 max_ms=891.52
+fim 2026-12-07T15:32:15Z
+
+===== memoria size=32 rate=45rps workers=8 duracao=120s =====
+inicio 2026-12-07T15:32:15Z
+--- top em 60s
+memory-workload-5c5457c6f6-4pqjp   1m    18Mi   
+memory-workload-5c5457c6f6-nl2tq   1m    18Mi   
+--- top em 90s
+memory-workload-5c5457c6f6-4pqjp   653m   64Mi   
+memory-workload-5c5457c6f6-nl2tq   612m   34Mi   
+--- top em 115s
+memory-workload-5c5457c6f6-4pqjp   653m   64Mi   
+memory-workload-5c5457c6f6-nl2tq   612m   34Mi   
+resumo url=http://127.0.0.1:8001/work?size=32 rate=45.00 workers=8 duracao_s=120.0 requisicoes=4074 erros=3 rejeitados_503=3 rps=33.90 p50_ms=188.88 p95_ms=395.56 p99_ms=503.35 max_ms=1418.41
+fim 2026-12-07T15:34:15Z
+
+===== io size=1024 rate=180rps workers=18 duracao=120s =====
+inicio 2026-12-07T15:34:15Z
+--- top em 60s
+io-workload-86b5954796-fsbjj   1m    20Mi   
+io-workload-86b5954796-t2h4r   1m    20Mi   
+--- top em 90s
+io-workload-86b5954796-fsbjj   319m   22Mi   
+io-workload-86b5954796-t2h4r   399m   22Mi   
+--- top em 115s
+io-workload-86b5954796-fsbjj   319m   22Mi   
+io-workload-86b5954796-t2h4r   399m   22Mi   
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=180.00 workers=18 duracao_s=120.0 requisicoes=14017 erros=6 rejeitados_503=6 rps=116.38 p50_ms=110.57 p95_ms=293.24 p99_ms=384.08 max_ms=2286.17
+fim 2026-12-07T15:36:16Z
+
+===== estado final =====
+cpu-workload-76bb8bf7c6-58drm      1m     20Mi   
+cpu-workload-76bb8bf7c6-j8rnc      1m     20Mi   
+io-workload-86b5954796-fsbjj       427m   22Mi   
+io-workload-86b5954796-t2h4r       445m   22Mi   
+memory-workload-5c5457c6f6-4pqjp   1m     18Mi   
+memory-workload-5c5457c6f6-nl2tq   1m     18Mi   

@@ -1,0 +1,82 @@
+
+===== linha de base sem carga =====
+2026-12-07T15:25:09Z
+cpu-workload-76bb8bf7c6-58drm      1m    19Mi   
+cpu-workload-76bb8bf7c6-j8rnc      1m    19Mi   
+io-workload-86b5954796-fsbjj       1m    18Mi   
+io-workload-86b5954796-t2h4r       1m    18Mi   
+memory-workload-5c5457c6f6-4pqjp   1m    18Mi   
+memory-workload-5c5457c6f6-nl2tq   1m    18Mi   
+
+===== sonda cpu size=10 =====
+resumo url=http://127.0.0.1:8000/work?size=10 rate=1.00 workers=1 duracao_s=10.0 requisicoes=10 erros=0 rejeitados_503=0 rps=1.00 p50_ms=73.11 p95_ms=79.78 p99_ms=80.22 max_ms=80.33
+
+===== sonda memoria size=32 =====
+resumo url=http://127.0.0.1:8001/work?size=32 rate=1.00 workers=1 duracao_s=10.0 requisicoes=10 erros=0 rejeitados_503=0 rps=1.00 p50_ms=73.19 p95_ms=84.86 p99_ms=84.97 max_ms=85.00
+
+===== sonda io size=1024 =====
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=1.00 workers=1 duracao_s=10.0 requisicoes=10 erros=0 rejeitados_503=0 rps=1.00 p50_ms=12.96 p95_ms=16.47 p99_ms=18.17 max_ms=18.60
+
+===== cpu nivel=medio rate=8.21rps workers=4 size=10 =====
+inicio 2026-12-07T15:25:40Z
+--- top no meio da execucao
+cpu-workload-76bb8bf7c6-58drm   1m    19Mi   
+cpu-workload-76bb8bf7c6-j8rnc   1m    19Mi   
+resumo url=http://127.0.0.1:8000/work?size=10 rate=8.21 workers=4 duracao_s=40.0 requisicoes=331 erros=0 rejeitados_503=0 rps=8.18 p50_ms=135.97 p95_ms=263.62 p99_ms=309.46 max_ms=317.88
+fim 2026-12-07T15:26:21Z
+
+===== cpu nivel=alto rate=24.62rps workers=4 size=10 =====
+inicio 2026-12-07T15:26:21Z
+--- top no meio da execucao
+cpu-workload-76bb8bf7c6-58drm   138m   19Mi   
+cpu-workload-76bb8bf7c6-j8rnc   114m   19Mi   
+resumo url=http://127.0.0.1:8000/work?size=10 rate=24.62 workers=4 duracao_s=40.0 requisicoes=891 erros=0 rejeitados_503=0 rps=22.19 p50_ms=90.58 p95_ms=278.29 p99_ms=364.97 max_ms=451.66
+fim 2026-12-07T15:27:01Z
+
+===== memoria nivel=medio rate=8.20rps workers=4 size=32 =====
+inicio 2026-12-07T15:27:01Z
+--- top no meio da execucao
+memory-workload-5c5457c6f6-4pqjp   23m   18Mi   
+memory-workload-5c5457c6f6-nl2tq   1m    18Mi   
+resumo url=http://127.0.0.1:8001/work?size=32 rate=8.20 workers=4 duracao_s=40.0 requisicoes=328 erros=0 rejeitados_503=0 rps=8.19 p50_ms=129.39 p95_ms=244.19 p99_ms=264.82 max_ms=285.84
+fim 2026-12-07T15:27:41Z
+
+===== memoria nivel=alto rate=24.59rps workers=4 size=32 =====
+inicio 2026-12-07T15:27:41Z
+--- top no meio da execucao
+memory-workload-5c5457c6f6-4pqjp   23m   18Mi   
+memory-workload-5c5457c6f6-nl2tq   1m    18Mi   
+resumo url=http://127.0.0.1:8001/work?size=32 rate=24.59 workers=4 duracao_s=40.0 requisicoes=939 erros=0 rejeitados_503=0 rps=23.39 p50_ms=99.68 p95_ms=220.56 p99_ms=289.95 max_ms=361.83
+fim 2026-12-07T15:28:21Z
+
+===== io nivel=medio rate=46.30rps workers=4 size=1024 =====
+inicio 2026-12-07T15:28:21Z
+--- top no meio da execucao
+io-workload-86b5954796-fsbjj   1m    18Mi   
+io-workload-86b5954796-t2h4r   1m    18Mi   
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=46.30 workers=4 duracao_s=40.0 requisicoes=1848 erros=0 rejeitados_503=0 rps=46.15 p50_ms=13.60 p95_ms=22.21 p99_ms=27.14 max_ms=34.08
+fim 2026-12-07T15:29:02Z
+
+===== io nivel=alto rate=138.89rps workers=13 size=1024 =====
+inicio 2026-12-07T15:29:02Z
+--- top no meio da execucao
+io-workload-86b5954796-fsbjj   129m   20Mi   
+io-workload-86b5954796-t2h4r   126m   20Mi   
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=138.89 workers=13 duracao_s=40.0 requisicoes=5415 erros=0 rejeitados_503=0 rps=135.08 p50_ms=15.24 p95_ms=83.02 p99_ms=147.62 max_ms=1071.72
+fim 2026-12-07T15:29:42Z
+
+===== estado depois da calibracao =====
+NAME                               READY   STATUS    RESTARTS      AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+cpu-workload-76bb8bf7c6-58drm      1/1     Running   1 (10d ago)   10d   10.244.0.6   minikube   <none>           <none>
+cpu-workload-76bb8bf7c6-j8rnc      1/1     Running   1 (10d ago)   10d   10.244.0.5   minikube   <none>           <none>
+io-workload-86b5954796-fsbjj       1/1     Running   1 (10d ago)   10d   10.244.0.7   minikube   <none>           <none>
+io-workload-86b5954796-t2h4r       1/1     Running   1 (10d ago)   10d   10.244.0.4   minikube   <none>           <none>
+memory-workload-5c5457c6f6-4pqjp   1/1     Running   1 (10d ago)   10d   10.244.0.2   minikube   <none>           <none>
+memory-workload-5c5457c6f6-nl2tq   1/1     Running   1 (10d ago)   10d   10.244.0.3   minikube   <none>           <none>
+cpu-workload-76bb8bf7c6-58drm      1m     19Mi   
+cpu-workload-76bb8bf7c6-j8rnc      1m     19Mi   
+io-workload-86b5954796-fsbjj       129m   20Mi   
+io-workload-86b5954796-t2h4r       126m   20Mi   
+memory-workload-5c5457c6f6-4pqjp   170m   18Mi   
+memory-workload-5c5457c6f6-nl2tq   121m   18Mi   
+fim 2026-12-07T15:29:42Z

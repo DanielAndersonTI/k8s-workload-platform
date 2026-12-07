@@ -1,0 +1,35 @@
+
+===== API de metricas =====
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        14d
+
+===== amostras =====
+16:03:39Z pods=6 cpu_no=410m ok
+16:03:54Z pods=6 cpu_no=410m ok
+16:04:09Z pods=6 cpu_no=410m ok
+16:04:25Z pods=6 cpu_no=404m ok
+16:04:40Z pods=6 cpu_no=404m ok
+16:04:55Z pods=6 cpu_no=404m ok
+16:05:11Z pods=6 cpu_no=404m ok
+16:05:26Z pods=6 cpu_no=410m ok
+16:05:42Z pods=6 cpu_no=410m ok
+16:05:57Z pods=6 cpu_no=410m ok
+16:06:12Z pods=6 cpu_no=410m ok
+16:06:27Z pods=6 cpu_no=388m ok
+16:06:43Z pods=6 cpu_no=388m ok
+16:06:58Z pods=6 cpu_no=388m ok
+16:07:13Z pods=6 cpu_no=410m ok
+16:07:29Z pods=6 cpu_no=410m ok
+16:07:44Z pods=6 cpu_no=410m ok
+16:08:00Z pods=6 cpu_no=410m ok
+16:08:15Z pods=6 cpu_no=401m ok
+16:08:30Z pods=6 cpu_no=401m ok
+
+===== resultado =====
+amostras=20 falhas=0
+cpu-workload-76bb8bf7c6-58drm      1m    20Mi   
+cpu-workload-76bb8bf7c6-j8rnc      1m    20Mi   
+io-workload-86b5954796-fsbjj       1m    21Mi   
+io-workload-86b5954796-t2h4r       1m    22Mi   
+memory-workload-5c5457c6f6-4pqjp   1m    18Mi   
+memory-workload-5c5457c6f6-nl2tq   1m    18Mi   

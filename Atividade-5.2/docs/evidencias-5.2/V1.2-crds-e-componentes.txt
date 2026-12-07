@@ -1,0 +1,25 @@
+=== CRDs ===
+verticalpodautoscalercheckpoints.autoscaling.k8s.io   Namespaced   v1(storage)   2026-12-07T15:49:53Z
+verticalpodautoscalers.autoscaling.k8s.io             Namespaced   v1(storage)   2026-12-07T15:49:53Z
+
+=== versoes do CRD ===
+v1 v1beta2
+
+=== webhooks ===
+vpa-webhook-config   1          20s
+sem validating webhook
+
+=== servico ===
+NAME          TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)   AGE
+vpa-webhook   ClusterIP   10.102.160.249   <none>        443/TCP   40s
+
+=== imagens em execucao ===
+registry.k8s.io/autoscaling/vpa-recommender:1.8.1 registry.k8s.io/autoscaling/vpa-recommender@sha256:edf874b830984d1df9d60f839874eba42de3465051922b929754edc42ea0f69b
+registry.k8s.io/autoscaling/vpa-updater:1.8.1 registry.k8s.io/autoscaling/vpa-updater@sha256:b4a03d56131cc6f6c44cd91982b6db5961496f18b9bc24abe1c4b6160aefe04a
+registry.k8s.io/autoscaling/vpa-admission-controller:1.8.1 registry.k8s.io/autoscaling/vpa-admission-controller@sha256:13304735dbffe3bdf4bc3865f093690a32d0048f61b5e4be7f634ed51cb9ff2b
+
+=== chaves do segredo TLS (sem conteudo) ===
+caCert.pem
+caKey.pem
+serverCert.pem
+serverKey.pem

@@ -1,0 +1,102 @@
+
+===== aplicando o alvo de teste =====
+deployment.apps/vpa-smoke created
+verticalpodautoscaler.autoscaling.k8s.io/vpa-smoke created
+Waiting for deployment "vpa-smoke" rollout to finish: 0 of 1 updated replicas are available...
+deployment "vpa-smoke" successfully rolled out
+NAME        MODE   CPU   MEM   PROVIDED   AGE   MINREPLICAS   OOMSECONDS
+
+===== carga concluida, estado final =====
+===== describe vpa =====
+Name:         vpa-smoke
+Namespace:    workloads
+Labels:       <none>
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-07T15:50:46Z
+  Generation:          1
+  Resource Version:    1092393
+  UID:                 82de58ac-35ac-471e-bb98-c2d1cece92a7
+Spec:
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         vpa-smoke
+  Update Policy:
+    Update Mode:  Off
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-07T15:51:04Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  app
+      Lower Bound:
+        Cpu:     390m
+        Memory:  250Mi
+      Target:
+        Cpu:     977m
+        Memory:  250Mi
+      Uncapped Target:
+        Cpu:     977m
+        Memory:  250Mi
+      Upper Bound:
+        Cpu:     346931m
+        Memory:  12873646482
+Events:          <none>
+
+===== yaml =====
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"name":"vpa-smoke","namespace":"workloads"},"spec":{"targetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"vpa-smoke"},"updatePolicy":{"updateMode":"Off"}}}
+  creationTimestamp: "2026-12-07T15:50:46Z"
+  generation: 1
+  name: vpa-smoke
+  namespace: workloads
+  resourceVersion: "1092393"
+  uid: 82de58ac-35ac-471e-bb98-c2d1cece92a7
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: vpa-smoke
+  updatePolicy:
+    updateMode: "Off"
+status:
+  conditions:
+  - lastTransitionTime: "2026-12-07T15:51:04Z"
+    status: "True"
+    type: RecommendationProvided
+  observedGeneration: 1
+  recommendation:
+    containerRecommendations:
+    - containerName: app
+      lowerBound:
+        cpu: 390m
+        memory: 250Mi
+      target:
+        cpu: 977m
+        memory: 250Mi
+      uncappedTarget:
+        cpu: 977m
+        memory: 250Mi
+      upperBound:
+        cpu: 346931m
+        memory: "12873646482"
+
+===== pods =====
+NAME                         READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+vpa-smoke-865bb9786f-bnr85   1/1     Running   0          5m55s   10.244.0.13   minikube   <none>           <none>
+vpa-smoke-865bb9786f-bnr85   1m    16Mi   
+
+===== remocao =====
+verticalpodautoscaler.autoscaling.k8s.io "vpa-smoke" deleted from workloads namespace
+deployment.apps "vpa-smoke" deleted from workloads namespace
+FIM

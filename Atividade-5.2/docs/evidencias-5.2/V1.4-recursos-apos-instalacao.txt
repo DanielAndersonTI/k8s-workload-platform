@@ -1,0 +1,28 @@
+=== requests dos componentes do VPA ===
+
+
+
+=== alocacao do no ===
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                2300m (57%)   5700m (142%)
+  memory             3156Mi (39%)  7840Mi (98%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:              <none>
+=== workloads ===
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/cpu-workload      2/2     2            2           14d
+deployment.apps/io-workload       2/2     2            2           14d
+deployment.apps/memory-workload   2/2     2            2           14d
+
+NAME                                   READY   STATUS    RESTARTS      AGE
+pod/cpu-workload-76bb8bf7c6-58drm      1/1     Running   1 (10d ago)   10d
+pod/cpu-workload-76bb8bf7c6-j8rnc      1/1     Running   1 (10d ago)   10d
+pod/io-workload-86b5954796-fsbjj       1/1     Running   1 (10d ago)   10d
+pod/io-workload-86b5954796-t2h4r       1/1     Running   1 (10d ago)   10d
+pod/memory-workload-5c5457c6f6-4pqjp   1/1     Running   1 (10d ago)   10d
+pod/memory-workload-5c5457c6f6-nl2tq   1/1     Running   1 (10d ago)   10d

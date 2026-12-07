@@ -1,0 +1,1227 @@
+
+===== estado inicial =====
+--- requests iniciais
+cpu-workload-76bb8bf7c6-58drm   250m   128Mi   1
+cpu-workload-76bb8bf7c6-j8rnc   250m   128Mi   1
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+io-workload-86b5954796-fsbjj   100m   128Mi   1
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+
+===== cpu-workload vpa=a taxa=40rps duracao=240s size=10 =====
+Warning: spec.updatePolicy: "Auto" mode is deprecated and will be removed in a future API version. Use explicit update modes like: [InPlace InPlaceOrRecreate Initial Off Recreate]. See https://github.com/kubernetes/autoscaler/issues/8424 for more details.
+verticalpodautoscaler.autoscaling.k8s.io/cpu-workload-vpa-a created
+
+-- t=015s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-58drm   250m   128Mi   1
+cpu-workload-76bb8bf7c6-j8rnc   250m   128Mi   1
+
+-- t=030s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-58drm   250m   128Mi   1
+cpu-workload-76bb8bf7c6-j8rnc   250m   128Mi   1
+
+-- t=045s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-58drm   250m   128Mi   1
+cpu-workload-76bb8bf7c6-j8rnc   250m   128Mi   1
+
+-- t=060s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-58drm   250m   128Mi   1
+cpu-workload-76bb8bf7c6-j8rnc   250m   128Mi   1
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=075s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-58drm   250m   128Mi   1
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=090s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-58drm   250m   128Mi   1
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=105s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-58drm   250m   128Mi   1
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=120s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-2fhgp   250m   250Mi   0
+cpu-workload-76bb8bf7c6-58drm   250m   128Mi   1
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=135s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-2fhgp   250m   250Mi   0
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=150s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-2fhgp   250m   250Mi   0
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=165s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-2fhgp   250m   250Mi   0
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=180s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-2fhgp   250m   250Mi   0
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=195s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-2fhgp   250m   250Mi   0
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=210s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-2fhgp   250m   250Mi   0
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+
+-- t=225s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-2fhgp   250m   250Mi   0
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+resumo url=http://127.0.0.1:8000/work?size=10 rate=40.00 workers=8 duracao_s=240.0 requisicoes=6149 erros=0 rejeitados_503=0 rps=25.59 p50_ms=230.46 p95_ms=601.51 p99_ms=715.60 max_ms=999.09
+
+-- t=240s
+vpa: app lower=250m/250Mi target=250m/250Mi upper=250m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-76bb8bf7c6-2fhgp   250m   250Mi   0
+cpu-workload-76bb8bf7c6-tq4tl   250m   250Mi   0
+Name:         cpu-workload-vpa-a
+Namespace:    workloads
+Labels:       app.kubernetes.io/name=cpu-workload
+              app.kubernetes.io/part-of=workload-platform
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-07T20:17:52Z
+  Generation:          1
+  Resource Version:    1108511
+  UID:                 d273047c-049a-40da-8adf-fa3fcc56cea6
+Spec:
+  Resource Policy:
+    Container Policies:
+      Container Name:     *
+      Controlled Values:  RequestsOnly
+      Max Allowed:
+        Cpu:     900m
+        Memory:  500Mi
+      Min Allowed:
+        Cpu:     250m
+        Memory:  128Mi
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         cpu-workload
+  Update Policy:
+    Min Replicas:  2
+    Update Mode:   Auto
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-07T20:18:04Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  app
+      Lower Bound:
+        Cpu:     250m
+        Memory:  250Mi
+      Target:
+        Cpu:     250m
+        Memory:  250Mi
+      Uncapped Target:
+        Cpu:     25m
+        Memory:  250Mi
+      Upper Bound:
+        Cpu:     250m
+        Memory:  250Mi
+Events:
+  Type    Reason      Age    From         Message
+  ----    ------      ----   ----         -------
+  Normal  EvictedPod  3m14s  vpa-updater  VPA Updater evicted Pod cpu-workload-76bb8bf7c6-j8rnc to apply resource recommendation.
+  Normal  EvictedPod  2m14s  vpa-updater  VPA Updater evicted Pod cpu-workload-76bb8bf7c6-58drm to apply resource recommendation.
+--- eventos recentes
+5m5s        Normal    SuccessfulRescale   horizontalpodautoscaler/io-workload-hpa-b   New size: 3; reason: cpu resource utilization (percentage of request) above target
+5m5s        Normal    SuccessfulCreate    replicaset/io-workload-86b5954796           Created pod: io-workload-86b5954796-hh8tp
+5m4s        Normal    Pulled              pod/io-workload-86b5954796-hh8tp            Container image "danielandersonss/poi-io:1.1.0" already present on machine and can be accessed by the pod
+5m4s        Normal    Started             pod/io-workload-86b5954796-hh8tp            Container started
+5m4s        Normal    Created             pod/io-workload-86b5954796-hh8tp            Container created
+4m45s       Normal    SuccessfulDelete    replicaset/io-workload-86b5954796           Deleted pod: io-workload-86b5954796-hh8tp
+4m45s       Normal    Killing             pod/io-workload-86b5954796-hh8tp            Stopping container app
+4m45s       Normal    ScalingReplicaSet   deployment/io-workload                      Scaled down replica set io-workload-86b5954796 from 3 to 2
+3m14s       Normal    Created             pod/cpu-workload-76bb8bf7c6-tq4tl           Container created
+3m14s       Normal    Killing             pod/cpu-workload-76bb8bf7c6-j8rnc           Stopping container app
+3m14s       Normal    EvictedByVPA        pod/cpu-workload-76bb8bf7c6-j8rnc           Pod was evicted by VPA Updater to apply resource recommendation.
+3m14s       Normal    Scheduled           pod/cpu-workload-76bb8bf7c6-tq4tl           Successfully assigned workloads/cpu-workload-76bb8bf7c6-tq4tl to minikube
+3m14s       Normal    Pulled              pod/cpu-workload-76bb8bf7c6-tq4tl           Container image "danielandersonss/poi-cpu:1.1.0" already present on machine and can be accessed by the pod
+3m14s       Normal    EvictedPod          verticalpodautoscaler/cpu-workload-vpa-a    VPA Updater evicted Pod cpu-workload-76bb8bf7c6-j8rnc to apply resource recommendation.
+3m14s       Normal    Started             pod/cpu-workload-76bb8bf7c6-tq4tl           Container started
+3m14s       Normal    SuccessfulCreate    replicaset/cpu-workload-76bb8bf7c6          Created pod: cpu-workload-76bb8bf7c6-tq4tl
+2m15s       Normal    Killing             pod/cpu-workload-76bb8bf7c6-58drm           Stopping container app
+2m14s       Normal    EvictedPod          verticalpodautoscaler/cpu-workload-vpa-a    VPA Updater evicted Pod cpu-workload-76bb8bf7c6-58drm to apply resource recommendation.
+2m14s       Normal    EvictedByVPA        pod/cpu-workload-76bb8bf7c6-58drm           Pod was evicted by VPA Updater to apply resource recommendation.
+2m14s       Normal    Started             pod/cpu-workload-76bb8bf7c6-2fhgp           Container started
+2m14s       Normal    Created             pod/cpu-workload-76bb8bf7c6-2fhgp           Container created
+2m14s       Normal    Pulled              pod/cpu-workload-76bb8bf7c6-2fhgp           Container image "danielandersonss/poi-cpu:1.1.0" already present on machine and can be accessed by the pod
+2m14s       Normal    SuccessfulCreate    replicaset/cpu-workload-76bb8bf7c6          Created pod: cpu-workload-76bb8bf7c6-2fhgp
+2m14s       Normal    Scheduled           pod/cpu-workload-76bb8bf7c6-2fhgp           Successfully assigned workloads/cpu-workload-76bb8bf7c6-2fhgp to minikube
+119s        Warning   Unhealthy           pod/cpu-workload-76bb8bf7c6-58drm           Readiness probe failed: Get "http://10.244.0.6:8000/health": dial tcp 10.244.0.6:8000: connect: connection refused
+--- log do updater
+I1207 20:18:00.955471       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/cpu-workload-76bb8bf7c6-58drm" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:19:00.953259       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:19:00.953734       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/cpu-workload-76bb8bf7c6-j8rnc" updatePriority=0.953125 processedRecommendations="app: target: 262144k 250m; uncappedTarget: 262144k 250m;"
+I1207 20:19:00.953829       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/cpu-workload-76bb8bf7c6-58drm" updatePriority=0.953125 processedRecommendations="app: target: 262144k 250m; uncappedTarget: 262144k 250m;"
+I1207 20:19:00.954111       1 updater.go:442] "Evicting pod" pod="workloads/cpu-workload-76bb8bf7c6-j8rnc"
+I1207 20:19:01.014978       1 event.go:395] "Event occurred" object="workloads/cpu-workload-76bb8bf7c6-j8rnc" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1207 20:19:01.015020       1 event.go:395] "Event occurred" object="workloads/cpu-workload-vpa-a" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod cpu-workload-76bb8bf7c6-j8rnc to apply resource recommendation."
+I1207 20:20:00.950445       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:20:00.951272       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/cpu-workload-76bb8bf7c6-58drm" updatePriority=0.953125 processedRecommendations="app: target: 262144k 250m; uncappedTarget: 262144k 250m;"
+I1207 20:20:00.952002       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-tq4tl"
+I1207 20:20:00.952646       1 updater.go:442] "Evicting pod" pod="workloads/cpu-workload-76bb8bf7c6-58drm"
+I1207 20:20:01.002604       1 event.go:395] "Event occurred" object="workloads/cpu-workload-76bb8bf7c6-58drm" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1207 20:20:01.002640       1 event.go:395] "Event occurred" object="workloads/cpu-workload-vpa-a" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod cpu-workload-76bb8bf7c6-58drm to apply resource recommendation."
+I1207 20:21:00.959561       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:21:00.959981       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-2fhgp"
+I1207 20:21:00.960071       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-tq4tl"
+I1207 20:22:00.966082       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:22:00.968285       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-2fhgp"
+I1207 20:22:00.968779       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-tq4tl"
+I1207 20:22:03.953413       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.Pod" totalItems=39
+--- pdb
+cpu-workload      1     N/A   1     13d
+io-workload       1     N/A   1     13d
+memory-workload   1     N/A   1     13d
+verticalpodautoscaler.autoscaling.k8s.io "cpu-workload-vpa-a" deleted from workloads namespace
+deployment.apps/cpu-workload restarted
+Waiting for deployment "cpu-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "cpu-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "cpu-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "cpu-workload" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "cpu-workload" rollout to finish: 1 old replicas are pending termination...
+deployment "cpu-workload" successfully rolled out
+deployment.apps/cpu-workload scaled
+
+===== cpu-workload vpa=b taxa=40rps duracao=180s size=10 =====
+verticalpodautoscaler.autoscaling.k8s.io/cpu-workload-vpa-b created
+
+-- t=015s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=69m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=030s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=69m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=045s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=69m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=060s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=69m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=075s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=69m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=090s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=69m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=105s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=69m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=120s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=69m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=135s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=306m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=150s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=306m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+
+-- t=165s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=306m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+resumo url=http://127.0.0.1:8000/work?size=10 rate=40.00 workers=8 duracao_s=180.0 requisicoes=4720 erros=0 rejeitados_503=0 rps=26.19 p50_ms=217.85 p95_ms=598.55 p99_ms=711.04 max_ms=926.28
+
+-- t=180s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=306m/250Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+cpu-workload-6b6558c7d8-6wz2l   250m   128Mi   0
+cpu-workload-6b6558c7d8-px44q   250m   128Mi   0
+Name:         cpu-workload-vpa-b
+Namespace:    workloads
+Labels:       app.kubernetes.io/name=cpu-workload
+              app.kubernetes.io/part-of=workload-platform
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-07T20:22:42Z
+  Generation:          1
+  Resource Version:    1109123
+  UID:                 5fa21f61-0b4f-4457-8f0b-8117e06b9a72
+Spec:
+  Resource Policy:
+    Container Policies:
+      Container Name:     *
+      Controlled Values:  RequestsOnly
+      Max Allowed:
+        Cpu:     1
+        Memory:  512Mi
+      Min Allowed:
+        Cpu:     50m
+        Memory:  32Mi
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         cpu-workload
+  Update Policy:
+    Update Mode:  Off
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-07T20:23:04Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  app
+      Lower Bound:
+        Cpu:     50m
+        Memory:  250Mi
+      Target:
+        Cpu:     50m
+        Memory:  250Mi
+      Uncapped Target:
+        Cpu:     25m
+        Memory:  250Mi
+      Upper Bound:
+        Cpu:     306m
+        Memory:  250Mi
+Events:          <none>
+--- eventos recentes
+6m2s        Normal    Started             pod/cpu-workload-76bb8bf7c6-2fhgp           Container started
+6m2s        Normal    SuccessfulCreate    replicaset/cpu-workload-76bb8bf7c6          Created pod: cpu-workload-76bb8bf7c6-2fhgp
+6m2s        Normal    Scheduled           pod/cpu-workload-76bb8bf7c6-2fhgp           Successfully assigned workloads/cpu-workload-76bb8bf7c6-2fhgp to minikube
+6m2s        Normal    EvictedPod          verticalpodautoscaler/cpu-workload-vpa-a    VPA Updater evicted Pod cpu-workload-76bb8bf7c6-58drm to apply resource recommendation.
+6m2s        Normal    Created             pod/cpu-workload-76bb8bf7c6-2fhgp           Container created
+6m2s        Normal    EvictedByVPA        pod/cpu-workload-76bb8bf7c6-58drm           Pod was evicted by VPA Updater to apply resource recommendation.
+5m47s       Warning   Unhealthy           pod/cpu-workload-76bb8bf7c6-58drm           Readiness probe failed: Get "http://10.244.0.6:8000/health": dial tcp 10.244.0.6:8000: connect: connection refused
+3m47s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled up replica set cpu-workload-6b6558c7d8 from 0 to 1
+3m47s       Normal    Scheduled           pod/cpu-workload-6b6558c7d8-6wz2l           Successfully assigned workloads/cpu-workload-6b6558c7d8-6wz2l to minikube
+3m47s       Normal    SuccessfulCreate    replicaset/cpu-workload-6b6558c7d8          Created pod: cpu-workload-6b6558c7d8-6wz2l
+3m46s       Normal    Pulled              pod/cpu-workload-6b6558c7d8-6wz2l           Container image "danielandersonss/poi-cpu:1.1.0" already present on machine and can be accessed by the pod
+3m46s       Normal    Created             pod/cpu-workload-6b6558c7d8-6wz2l           Container created
+3m46s       Normal    Started             pod/cpu-workload-6b6558c7d8-6wz2l           Container started
+3m44s       Normal    Scheduled           pod/cpu-workload-6b6558c7d8-px44q           Successfully assigned workloads/cpu-workload-6b6558c7d8-px44q to minikube
+3m44s       Normal    Pulled              pod/cpu-workload-6b6558c7d8-px44q           Container image "danielandersonss/poi-cpu:1.1.0" already present on machine and can be accessed by the pod
+3m44s       Normal    SuccessfulCreate    replicaset/cpu-workload-6b6558c7d8          Created pod: cpu-workload-6b6558c7d8-px44q
+3m44s       Normal    Killing             pod/cpu-workload-76bb8bf7c6-2fhgp           Stopping container app
+3m44s       Normal    SuccessfulDelete    replicaset/cpu-workload-76bb8bf7c6          Deleted pod: cpu-workload-76bb8bf7c6-2fhgp
+3m44s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled down replica set cpu-workload-76bb8bf7c6 from 2 to 1
+3m44s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled up replica set cpu-workload-6b6558c7d8 from 1 to 2
+3m43s       Normal    Started             pod/cpu-workload-6b6558c7d8-px44q           Container started
+3m43s       Normal    Created             pod/cpu-workload-6b6558c7d8-px44q           Container created
+3m41s       Normal    SuccessfulDelete    replicaset/cpu-workload-76bb8bf7c6          Deleted pod: cpu-workload-76bb8bf7c6-tq4tl
+3m41s       Normal    Killing             pod/cpu-workload-76bb8bf7c6-tq4tl           Stopping container app
+3m41s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled down replica set cpu-workload-76bb8bf7c6 from 1 to 0
+--- log do updater
+I1207 20:19:00.953259       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:19:00.953734       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/cpu-workload-76bb8bf7c6-j8rnc" updatePriority=0.953125 processedRecommendations="app: target: 262144k 250m; uncappedTarget: 262144k 250m;"
+I1207 20:19:00.953829       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/cpu-workload-76bb8bf7c6-58drm" updatePriority=0.953125 processedRecommendations="app: target: 262144k 250m; uncappedTarget: 262144k 250m;"
+I1207 20:19:00.954111       1 updater.go:442] "Evicting pod" pod="workloads/cpu-workload-76bb8bf7c6-j8rnc"
+I1207 20:19:01.014978       1 event.go:395] "Event occurred" object="workloads/cpu-workload-76bb8bf7c6-j8rnc" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1207 20:19:01.015020       1 event.go:395] "Event occurred" object="workloads/cpu-workload-vpa-a" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod cpu-workload-76bb8bf7c6-j8rnc to apply resource recommendation."
+I1207 20:20:00.950445       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:20:00.951272       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/cpu-workload-76bb8bf7c6-58drm" updatePriority=0.953125 processedRecommendations="app: target: 262144k 250m; uncappedTarget: 262144k 250m;"
+I1207 20:20:00.952002       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-tq4tl"
+I1207 20:20:00.952646       1 updater.go:442] "Evicting pod" pod="workloads/cpu-workload-76bb8bf7c6-58drm"
+I1207 20:20:01.002604       1 event.go:395] "Event occurred" object="workloads/cpu-workload-76bb8bf7c6-58drm" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1207 20:20:01.002640       1 event.go:395] "Event occurred" object="workloads/cpu-workload-vpa-a" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod cpu-workload-76bb8bf7c6-58drm to apply resource recommendation."
+I1207 20:21:00.959561       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:21:00.959981       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-2fhgp"
+I1207 20:21:00.960071       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-tq4tl"
+I1207 20:22:00.966082       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:22:00.968285       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-2fhgp"
+I1207 20:22:00.968779       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-tq4tl"
+I1207 20:22:03.953413       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.Pod" totalItems=39
+I1207 20:25:29.907248       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.VerticalPodAutoscaler" totalItems=16
+--- pdb
+cpu-workload      1     N/A   1     13d
+io-workload       1     N/A   1     13d
+memory-workload   1     N/A   1     13d
+verticalpodautoscaler.autoscaling.k8s.io "cpu-workload-vpa-b" deleted from workloads namespace
+deployment.apps/cpu-workload restarted
+Waiting for deployment "cpu-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "cpu-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "cpu-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "cpu-workload" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "cpu-workload" rollout to finish: 1 old replicas are pending termination...
+deployment "cpu-workload" successfully rolled out
+deployment.apps/cpu-workload scaled
+
+===== memory-workload vpa=a taxa=40rps duracao=240s size=32 =====
+Warning: spec.updatePolicy: "Auto" mode is deprecated and will be removed in a future API version. Use explicit update modes like: [InPlace InPlaceOrRecreate Initial Off Recreate]. See https://github.com/kubernetes/autoscaler/issues/8424 for more details.
+verticalpodautoscaler.autoscaling.k8s.io/memory-workload-vpa-a created
+
+-- t=015s
+vpa: 
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=030s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=045s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=060s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=075s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=090s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=105s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=120s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=135s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 13d io-workload 1 N/A 1 13d memory-workload 1 N/A 1 13d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=150s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=165s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=180s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=195s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=210s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+
+-- t=225s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+resumo url=http://127.0.0.1:8001/work?size=32 rate=40.00 workers=8 duracao_s=240.0 requisicoes=8216 erros=5 rejeitados_503=5 rps=34.20 p50_ms=171.04 p95_ms=358.45 p99_ms=449.42 max_ms=1370.10
+
+-- t=240s
+vpa: app lower=250m/512Mi target=250m/512Mi upper=250m/512Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-5c5457c6f6-4pqjp   250m   512Mi   1
+memory-workload-5c5457c6f6-nl2tq   250m   512Mi   1
+Name:         memory-workload-vpa-a
+Namespace:    workloads
+Labels:       app.kubernetes.io/name=memory-workload
+              app.kubernetes.io/part-of=workload-platform
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-07T20:26:31Z
+  Generation:          1
+  Resource Version:    1109340
+  UID:                 15349027-a085-4e28-90e7-7cc9c7c77184
+Spec:
+  Resource Policy:
+    Container Policies:
+      Container Name:     *
+      Controlled Values:  RequestsOnly
+      Max Allowed:
+        Cpu:     900m
+        Memory:  1500Mi
+      Min Allowed:
+        Cpu:     250m
+        Memory:  512Mi
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         memory-workload
+  Update Policy:
+    Min Replicas:  2
+    Update Mode:   Auto
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-07T20:27:04Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  app
+      Lower Bound:
+        Cpu:     250m
+        Memory:  512Mi
+      Target:
+        Cpu:     250m
+        Memory:  512Mi
+      Uncapped Target:
+        Cpu:     25m
+        Memory:  250Mi
+      Upper Bound:
+        Cpu:     250m
+        Memory:  512Mi
+Events:          <none>
+--- eventos recentes
+8m34s       Normal    Killing             pod/cpu-workload-76bb8bf7c6-2fhgp           Stopping container app
+8m34s       Normal    Pulled              pod/cpu-workload-6b6558c7d8-px44q           Container image "danielandersonss/poi-cpu:1.1.0" already present on machine and can be accessed by the pod
+8m33s       Normal    Created             pod/cpu-workload-6b6558c7d8-px44q           Container created
+8m33s       Normal    Started             pod/cpu-workload-6b6558c7d8-px44q           Container started
+8m31s       Normal    SuccessfulDelete    replicaset/cpu-workload-76bb8bf7c6          Deleted pod: cpu-workload-76bb8bf7c6-tq4tl
+8m31s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled down replica set cpu-workload-76bb8bf7c6 from 1 to 0
+8m31s       Normal    Killing             pod/cpu-workload-76bb8bf7c6-tq4tl           Stopping container app
+4m49s       Normal    SuccessfulCreate    replicaset/cpu-workload-bbcbd7f47           Created pod: cpu-workload-bbcbd7f47-swcgh
+4m49s       Normal    Scheduled           pod/cpu-workload-bbcbd7f47-swcgh            Successfully assigned workloads/cpu-workload-bbcbd7f47-swcgh to minikube
+4m49s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled up replica set cpu-workload-bbcbd7f47 from 0 to 1
+4m48s       Normal    Started             pod/cpu-workload-bbcbd7f47-swcgh            Container started
+4m48s       Normal    Created             pod/cpu-workload-bbcbd7f47-swcgh            Container created
+4m48s       Normal    Pulled              pod/cpu-workload-bbcbd7f47-swcgh            Container image "danielandersonss/poi-cpu:1.1.0" already present on machine and can be accessed by the pod
+4m46s       Normal    SuccessfulDelete    replicaset/cpu-workload-6b6558c7d8          Deleted pod: cpu-workload-6b6558c7d8-px44q
+4m46s       Normal    Killing             pod/cpu-workload-6b6558c7d8-px44q           Stopping container app
+4m46s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled down replica set cpu-workload-6b6558c7d8 from 2 to 1
+4m45s       Normal    Scheduled           pod/cpu-workload-bbcbd7f47-wq9g9            Successfully assigned workloads/cpu-workload-bbcbd7f47-wq9g9 to minikube
+4m45s       Normal    Pulled              pod/cpu-workload-bbcbd7f47-wq9g9            Container image "danielandersonss/poi-cpu:1.1.0" already present on machine and can be accessed by the pod
+4m45s       Normal    Created             pod/cpu-workload-bbcbd7f47-wq9g9            Container created
+4m45s       Normal    Started             pod/cpu-workload-bbcbd7f47-wq9g9            Container started
+4m45s       Normal    SuccessfulCreate    replicaset/cpu-workload-bbcbd7f47           Created pod: cpu-workload-bbcbd7f47-wq9g9
+4m45s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled up replica set cpu-workload-bbcbd7f47 from 1 to 2
+4m43s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled down replica set cpu-workload-6b6558c7d8 from 1 to 0
+4m42s       Normal    SuccessfulDelete    replicaset/cpu-workload-6b6558c7d8          Deleted pod: cpu-workload-6b6558c7d8-6wz2l
+4m42s       Normal    Killing             pod/cpu-workload-6b6558c7d8-6wz2l           Stopping container app
+--- log do updater
+I1207 20:21:00.959981       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-2fhgp"
+I1207 20:21:00.960071       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-tq4tl"
+I1207 20:22:00.966082       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:22:00.968285       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-2fhgp"
+I1207 20:22:00.968779       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-tq4tl"
+I1207 20:22:03.953413       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.Pod" totalItems=39
+I1207 20:25:29.907248       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.VerticalPodAutoscaler" totalItems=16
+I1207 20:27:00.951759       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/memory-workload-vpa-a"
+I1207 20:27:00.951942       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-nl2tq" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:27:00.951971       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-4pqjp" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:28:00.952919       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/memory-workload-vpa-a"
+I1207 20:28:00.953756       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-4pqjp" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:28:00.954007       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-nl2tq" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:29:00.958207       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/memory-workload-vpa-a"
+I1207 20:29:00.958852       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-4pqjp" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:29:00.959043       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-nl2tq" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:29:09.958434       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.Pod" totalItems=48
+I1207 20:30:00.956412       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/memory-workload-vpa-a"
+I1207 20:30:00.957294       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-nl2tq" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:30:00.957554       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-4pqjp" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+--- pdb
+cpu-workload      1     N/A   1     14d
+io-workload       1     N/A   1     14d
+memory-workload   1     N/A   1     14d
+verticalpodautoscaler.autoscaling.k8s.io "memory-workload-vpa-a" deleted from workloads namespace
+deployment.apps/memory-workload restarted
+Waiting for deployment "memory-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "memory-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "memory-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "memory-workload" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "memory-workload" rollout to finish: 1 old replicas are pending termination...
+deployment "memory-workload" successfully rolled out
+deployment.apps/memory-workload scaled
+
+===== memory-workload vpa=b taxa=40rps duracao=180s size=32 =====
+verticalpodautoscaler.autoscaling.k8s.io/memory-workload-vpa-b created
+
+-- t=015s
+vpa: 
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=030s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=67m/478861071
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=045s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=67m/478861071
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=060s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=67m/478861071
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=075s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=67m/478861071
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=090s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=67m/477464703
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=105s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=67m/477464703
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=120s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=67m/477464703
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=135s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=67m/477464703
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=150s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=298m/476242052
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+
+-- t=165s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=298m/476242052
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+resumo url=http://127.0.0.1:8001/work?size=32 rate=40.00 workers=8 duracao_s=180.0 requisicoes=6107 erros=2 rejeitados_503=2 rps=33.89 p50_ms=174.12 p95_ms=373.35 p99_ms=456.67 max_ms=1314.40
+
+-- t=180s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=298m/476242052
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+memory-workload-74b586666f-6rjs7   250m   512Mi   0
+memory-workload-74b586666f-9sldh   250m   512Mi   0
+Name:         memory-workload-vpa-b
+Namespace:    workloads
+Labels:       app.kubernetes.io/name=memory-workload
+              app.kubernetes.io/part-of=workload-platform
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-07T20:31:20Z
+  Generation:          1
+  Resource Version:    1109866
+  UID:                 04ed65a0-50ac-4db6-bf4f-e61c093f6984
+Spec:
+  Resource Policy:
+    Container Policies:
+      Container Name:     *
+      Controlled Values:  RequestsOnly
+      Max Allowed:
+        Cpu:     1
+        Memory:  1536Mi
+      Min Allowed:
+        Cpu:     50m
+        Memory:  32Mi
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         memory-workload
+  Update Policy:
+    Update Mode:  Off
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-07T20:32:04Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  app
+      Lower Bound:
+        Cpu:     50m
+        Memory:  250Mi
+      Target:
+        Cpu:     50m
+        Memory:  250Mi
+      Uncapped Target:
+        Cpu:     25m
+        Memory:  250Mi
+      Upper Bound:
+        Cpu:     298m
+        Memory:  476242052
+Events:          <none>
+--- eventos recentes
+8m32s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled up replica set cpu-workload-bbcbd7f47 from 1 to 2
+8m32s       Normal    Scheduled           pod/cpu-workload-bbcbd7f47-wq9g9            Successfully assigned workloads/cpu-workload-bbcbd7f47-wq9g9 to minikube
+8m32s       Normal    SuccessfulCreate    replicaset/cpu-workload-bbcbd7f47           Created pod: cpu-workload-bbcbd7f47-wq9g9
+8m32s       Normal    Pulled              pod/cpu-workload-bbcbd7f47-wq9g9            Container image "danielandersonss/poi-cpu:1.1.0" already present on machine and can be accessed by the pod
+8m30s       Normal    ScalingReplicaSet   deployment/cpu-workload                     Scaled down replica set cpu-workload-6b6558c7d8 from 1 to 0
+8m29s       Normal    Killing             pod/cpu-workload-6b6558c7d8-6wz2l           Stopping container app
+8m29s       Normal    SuccessfulDelete    replicaset/cpu-workload-6b6558c7d8          Deleted pod: cpu-workload-6b6558c7d8-6wz2l
+3m46s       Normal    Scheduled           pod/memory-workload-74b586666f-6rjs7        Successfully assigned workloads/memory-workload-74b586666f-6rjs7 to minikube
+3m46s       Normal    ScalingReplicaSet   deployment/memory-workload                  Scaled up replica set memory-workload-74b586666f from 0 to 1
+3m46s       Normal    SuccessfulCreate    replicaset/memory-workload-74b586666f       Created pod: memory-workload-74b586666f-6rjs7
+3m45s       Normal    Created             pod/memory-workload-74b586666f-6rjs7        Container created
+3m45s       Normal    Started             pod/memory-workload-74b586666f-6rjs7        Container started
+3m45s       Normal    Pulled              pod/memory-workload-74b586666f-6rjs7        Container image "danielandersonss/poi-memory:1.1.0" already present on machine and can be accessed by the pod
+3m43s       Normal    Pulled              pod/memory-workload-74b586666f-9sldh        Container image "danielandersonss/poi-memory:1.1.0" already present on machine and can be accessed by the pod
+3m43s       Normal    Scheduled           pod/memory-workload-74b586666f-9sldh        Successfully assigned workloads/memory-workload-74b586666f-9sldh to minikube
+3m43s       Normal    Killing             pod/memory-workload-5c5457c6f6-nl2tq        Stopping container app
+3m43s       Normal    Created             pod/memory-workload-74b586666f-9sldh        Container created
+3m43s       Normal    Started             pod/memory-workload-74b586666f-9sldh        Container started
+3m43s       Normal    SuccessfulCreate    replicaset/memory-workload-74b586666f       Created pod: memory-workload-74b586666f-9sldh
+3m43s       Normal    SuccessfulDelete    replicaset/memory-workload-5c5457c6f6       Deleted pod: memory-workload-5c5457c6f6-nl2tq
+3m43s       Normal    ScalingReplicaSet   deployment/memory-workload                  Scaled down replica set memory-workload-5c5457c6f6 from 2 to 1
+3m43s       Normal    ScalingReplicaSet   deployment/memory-workload                  Scaled up replica set memory-workload-74b586666f from 1 to 2
+3m40s       Normal    Killing             pod/memory-workload-5c5457c6f6-4pqjp        Stopping container app
+3m40s       Normal    SuccessfulDelete    replicaset/memory-workload-5c5457c6f6       Deleted pod: memory-workload-5c5457c6f6-4pqjp
+3m40s       Normal    ScalingReplicaSet   deployment/memory-workload                  Scaled down replica set memory-workload-5c5457c6f6 from 1 to 0
+--- log do updater
+I1207 20:22:00.966082       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/cpu-workload-vpa-a"
+I1207 20:22:00.968285       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-2fhgp"
+I1207 20:22:00.968779       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/cpu-workload-76bb8bf7c6-tq4tl"
+I1207 20:22:03.953413       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.Pod" totalItems=39
+I1207 20:25:29.907248       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.VerticalPodAutoscaler" totalItems=16
+I1207 20:27:00.951759       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/memory-workload-vpa-a"
+I1207 20:27:00.951942       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-nl2tq" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:27:00.951971       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-4pqjp" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:28:00.952919       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/memory-workload-vpa-a"
+I1207 20:28:00.953756       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-4pqjp" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:28:00.954007       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-nl2tq" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:29:00.958207       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/memory-workload-vpa-a"
+I1207 20:29:00.958852       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-4pqjp" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:29:00.959043       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-nl2tq" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:29:09.958434       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.Pod" totalItems=48
+I1207 20:30:00.956412       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/memory-workload-vpa-a"
+I1207 20:30:00.957294       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-nl2tq" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:30:00.957554       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/memory-workload-5c5457c6f6-4pqjp" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+--- pdb
+cpu-workload      1     N/A   1     14d
+io-workload       1     N/A   1     14d
+memory-workload   1     N/A   1     14d
+verticalpodautoscaler.autoscaling.k8s.io "memory-workload-vpa-b" deleted from workloads namespace
+deployment.apps/memory-workload restarted
+Waiting for deployment "memory-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "memory-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "memory-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "memory-workload" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "memory-workload" rollout to finish: 1 old replicas are pending termination...
+deployment "memory-workload" successfully rolled out
+deployment.apps/memory-workload scaled
+
+===== io-workload vpa=a taxa=150rps duracao=240s size=1024 =====
+Warning: spec.updatePolicy: "Auto" mode is deprecated and will be removed in a future API version. Use explicit update modes like: [InPlace InPlaceOrRecreate Initial Off Recreate]. See https://github.com/kubernetes/autoscaler/issues/8424 for more details.
+verticalpodautoscaler.autoscaling.k8s.io/io-workload-vpa-a created
+
+-- t=015s
+vpa: 
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-fsbjj   100m   128Mi   1
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+
+-- t=030s
+vpa: 
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-fsbjj   100m   128Mi   1
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+
+-- t=045s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=296m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-fsbjj   100m   128Mi   1
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+
+-- t=060s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=296m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-fsbjj   100m   128Mi   1
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+
+-- t=075s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=296m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-fsbjj   100m   128Mi   1
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+
+-- t=090s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=296m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-fsbjj   100m   128Mi   1
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+
+-- t=105s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=380m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-fsbjj   100m   128Mi   1
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+
+-- t=120s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=380m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+
+-- t=135s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=380m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+
+-- t=150s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=380m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+
+-- t=165s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=450m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-hszww   100m   250Mi   0
+io-workload-86b5954796-t2h4r   100m   128Mi   1
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+
+-- t=180s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=450m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-hszww   100m   250Mi   0
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+
+-- t=195s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=450m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-hszww   100m   250Mi   0
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+
+-- t=210s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=450m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-hszww   100m   250Mi   0
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+
+-- t=225s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=450m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-hszww   100m   250Mi   0
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=150.00 workers=8 duracao_s=240.0 requisicoes=33477 erros=0 rejeitados_503=0 rps=139.45 p50_ms=16.21 p95_ms=83.31 p99_ms=126.91 max_ms=1119.63
+
+-- t=240s
+vpa: app lower=100m/250Mi target=100m/250Mi upper=450m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-86b5954796-hszww   100m   250Mi   0
+io-workload-86b5954796-vw4kr   100m   250Mi   0
+Name:         io-workload-vpa-a
+Namespace:    workloads
+Labels:       app.kubernetes.io/name=io-workload
+              app.kubernetes.io/part-of=workload-platform
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-07T20:35:08Z
+  Generation:          1
+  Resource Version:    1110283
+  UID:                 95768c8a-518b-4a0e-81eb-27f83eb6bf05
+Spec:
+  Resource Policy:
+    Container Policies:
+      Container Name:     *
+      Controlled Values:  RequestsOnly
+      Max Allowed:
+        Cpu:     450m
+        Memory:  500Mi
+      Min Allowed:
+        Cpu:     100m
+        Memory:  128Mi
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         io-workload
+  Update Policy:
+    Min Replicas:  2
+    Update Mode:   Auto
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-07T20:36:04Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  app
+      Lower Bound:
+        Cpu:     100m
+        Memory:  250Mi
+      Target:
+        Cpu:     100m
+        Memory:  250Mi
+      Uncapped Target:
+        Cpu:     25m
+        Memory:  250Mi
+      Upper Bound:
+        Cpu:     450m
+        Memory:  250Mi
+Events:
+  Type    Reason      Age    From         Message
+  ----    ------      ----   ----         -------
+  Normal  EvictedPod  2m29s  vpa-updater  VPA Updater evicted Pod io-workload-86b5954796-fsbjj to apply resource recommendation.
+  Normal  EvictedPod  89s    vpa-updater  VPA Updater evicted Pod io-workload-86b5954796-t2h4r to apply resource recommendation.
+--- eventos recentes
+4m46s       Normal    Created             pod/memory-workload-566c4b48bc-66ljc        Container created
+4m46s       Normal    Pulled              pod/memory-workload-566c4b48bc-66ljc        Container image "danielandersonss/poi-memory:1.1.0" already present on machine and can be accessed by the pod
+4m46s       Normal    Started             pod/memory-workload-566c4b48bc-66ljc        Container started
+4m44s       Normal    ScalingReplicaSet   deployment/memory-workload                  Scaled down replica set memory-workload-74b586666f from 1 to 0
+4m44s       Normal    SuccessfulDelete    replicaset/memory-workload-74b586666f       Deleted pod: memory-workload-74b586666f-6rjs7
+4m44s       Normal    Killing             pod/memory-workload-74b586666f-6rjs7        Stopping container app
+4m32s       Warning   Unhealthy           pod/memory-workload-74b586666f-9sldh        Readiness probe failed: Get "http://10.244.0.29:8000/health": dial tcp 10.244.0.29:8000: connect: connection refused
+2m30s       Normal    SuccessfulCreate    replicaset/io-workload-86b5954796           Created pod: io-workload-86b5954796-vw4kr
+2m30s       Normal    Killing             pod/io-workload-86b5954796-fsbjj            Stopping container app
+2m30s       Normal    EvictedByVPA        pod/io-workload-86b5954796-fsbjj            Pod was evicted by VPA Updater to apply resource recommendation.
+2m30s       Normal    Created             pod/io-workload-86b5954796-vw4kr            Container created
+2m30s       Normal    EvictedPod          verticalpodautoscaler/io-workload-vpa-a     VPA Updater evicted Pod io-workload-86b5954796-fsbjj to apply resource recommendation.
+2m30s       Normal    Pulled              pod/io-workload-86b5954796-vw4kr            Container image "danielandersonss/poi-io:1.1.0" already present on machine and can be accessed by the pod
+2m30s       Normal    Scheduled           pod/io-workload-86b5954796-vw4kr            Successfully assigned workloads/io-workload-86b5954796-vw4kr to minikube
+2m29s       Normal    Started             pod/io-workload-86b5954796-vw4kr            Container started
+2m28s       Warning   Unhealthy           pod/io-workload-86b5954796-vw4kr            Startup probe failed: Get "http://10.244.0.32:8000/health": dial tcp 10.244.0.32:8000: connect: connection refused
+90s         Normal    EvictedPod          verticalpodautoscaler/io-workload-vpa-a     VPA Updater evicted Pod io-workload-86b5954796-t2h4r to apply resource recommendation.
+90s         Normal    EvictedByVPA        pod/io-workload-86b5954796-t2h4r            Pod was evicted by VPA Updater to apply resource recommendation.
+90s         Normal    Killing             pod/io-workload-86b5954796-t2h4r            Stopping container app
+90s         Normal    Started             pod/io-workload-86b5954796-hszww            Container started
+90s         Normal    Created             pod/io-workload-86b5954796-hszww            Container created
+90s         Normal    Pulled              pod/io-workload-86b5954796-hszww            Container image "danielandersonss/poi-io:1.1.0" already present on machine and can be accessed by the pod
+90s         Normal    Scheduled           pod/io-workload-86b5954796-hszww            Successfully assigned workloads/io-workload-86b5954796-hszww to minikube
+90s         Normal    SuccessfulCreate    replicaset/io-workload-86b5954796           Created pod: io-workload-86b5954796-hszww
+88s         Warning   Unhealthy           pod/io-workload-86b5954796-hszww            Startup probe failed: Get "http://10.244.0.33:8000/health": dial tcp 10.244.0.33:8000: connect: connection refused
+--- log do updater
+I1207 20:34:42.913517       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.VerticalPodAutoscaler" totalItems=19
+I1207 20:34:52.963100       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.Pod" totalItems=44
+I1207 20:36:00.954311       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/io-workload-vpa-a"
+I1207 20:36:00.954995       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/io-workload-86b5954796-fsbjj" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:36:00.955061       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/io-workload-86b5954796-t2h4r" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:37:00.957308       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/io-workload-vpa-a"
+I1207 20:37:00.959573       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/io-workload-86b5954796-fsbjj" updatePriority=0.953125 processedRecommendations="app: target: 262144k 100m; uncappedTarget: 262144k 100m;"
+I1207 20:37:00.959841       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/io-workload-86b5954796-t2h4r" updatePriority=0.953125 processedRecommendations="app: target: 262144k 100m; uncappedTarget: 262144k 100m;"
+I1207 20:37:00.960416       1 updater.go:442] "Evicting pod" pod="workloads/io-workload-86b5954796-fsbjj"
+I1207 20:37:01.042719       1 event.go:395] "Event occurred" object="workloads/io-workload-86b5954796-fsbjj" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1207 20:37:01.046951       1 event.go:395] "Event occurred" object="workloads/io-workload-vpa-a" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod io-workload-86b5954796-fsbjj to apply resource recommendation."
+I1207 20:38:00.953254       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/io-workload-vpa-a"
+I1207 20:38:00.953586       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/io-workload-86b5954796-t2h4r" updatePriority=0.953125 processedRecommendations="app: target: 262144k 100m; uncappedTarget: 262144k 100m;"
+I1207 20:38:00.953772       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/io-workload-86b5954796-vw4kr"
+I1207 20:38:00.953872       1 updater.go:442] "Evicting pod" pod="workloads/io-workload-86b5954796-t2h4r"
+I1207 20:38:01.037722       1 event.go:395] "Event occurred" object="workloads/io-workload-86b5954796-t2h4r" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1207 20:38:01.038190       1 event.go:395] "Event occurred" object="workloads/io-workload-vpa-a" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod io-workload-86b5954796-t2h4r to apply resource recommendation."
+I1207 20:39:00.961410       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/io-workload-vpa-a"
+I1207 20:39:00.961953       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/io-workload-86b5954796-vw4kr"
+I1207 20:39:00.962092       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/io-workload-86b5954796-hszww"
+--- pdb
+cpu-workload      1     N/A   1     14d
+io-workload       1     N/A   1     14d
+memory-workload   1     N/A   1     14d
+verticalpodautoscaler.autoscaling.k8s.io "io-workload-vpa-a" deleted from workloads namespace
+deployment.apps/io-workload restarted
+Waiting for deployment "io-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "io-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "io-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "io-workload" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "io-workload" rollout to finish: 1 old replicas are pending termination...
+deployment "io-workload" successfully rolled out
+deployment.apps/io-workload scaled
+
+===== io-workload vpa=b taxa=150rps duracao=180s size=1024 =====
+verticalpodautoscaler.autoscaling.k8s.io/io-workload-vpa-b created
+
+-- t=015s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=467m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=030s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=467m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=045s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=467m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=060s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=465m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=075s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=465m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=090s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=465m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=105s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=465m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=120s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=463m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=135s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=463m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=150s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=463m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+
+-- t=165s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=462m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=150.00 workers=8 duracao_s=180.0 requisicoes=24825 erros=0 rejeitados_503=0 rps=137.87 p50_ms=17.70 p95_ms=88.65 p99_ms=132.79 max_ms=1042.84
+
+-- t=180s
+vpa: app lower=50m/250Mi target=50m/250Mi upper=462m/250Mi
+pdb: cpu-workload 1 N/A 1 14d io-workload 1 N/A 1 14d memory-workload 1 N/A 1 14d 
+io-workload-c69cfc99c-m8cr5   100m   128Mi   0
+io-workload-c69cfc99c-mpnd5   100m   128Mi   0
+Name:         io-workload-vpa-b
+Namespace:    workloads
+Labels:       app.kubernetes.io/name=io-workload
+              app.kubernetes.io/part-of=workload-platform
+Annotations:  <none>
+API Version:  autoscaling.k8s.io/v1
+Kind:         VerticalPodAutoscaler
+Metadata:
+  Creation Timestamp:  2026-12-07T20:40:01Z
+  Generation:          1
+  Resource Version:    1110704
+  UID:                 73c0612a-91e0-4cc8-93ea-5b2b96e5f08f
+Spec:
+  Resource Policy:
+    Container Policies:
+      Container Name:     *
+      Controlled Values:  RequestsOnly
+      Max Allowed:
+        Cpu:     500m
+        Memory:  512Mi
+      Min Allowed:
+        Cpu:     50m
+        Memory:  32Mi
+  Target Ref:
+    API Version:  apps/v1
+    Kind:         Deployment
+    Name:         io-workload
+  Update Policy:
+    Update Mode:  Off
+Status:
+  Conditions:
+    Last Transition Time:  2026-12-07T20:40:04Z
+    Status:                True
+    Type:                  RecommendationProvided
+  Observed Generation:     1
+  Recommendation:
+    Container Recommendations:
+      Container Name:  app
+      Lower Bound:
+        Cpu:     50m
+        Memory:  250Mi
+      Target:
+        Cpu:     50m
+        Memory:  250Mi
+      Uncapped Target:
+        Cpu:     25m
+        Memory:  250Mi
+      Upper Bound:
+        Cpu:     462m
+        Memory:  250Mi
+Events:          <none>
+--- eventos recentes
+5m21s       Normal    Started             pod/io-workload-86b5954796-hszww            Container started
+5m21s       Normal    EvictedByVPA        pod/io-workload-86b5954796-t2h4r            Pod was evicted by VPA Updater to apply resource recommendation.
+5m21s       Normal    Killing             pod/io-workload-86b5954796-t2h4r            Stopping container app
+5m21s       Normal    SuccessfulCreate    replicaset/io-workload-86b5954796           Created pod: io-workload-86b5954796-hszww
+5m19s       Warning   Unhealthy           pod/io-workload-86b5954796-hszww            Startup probe failed: Get "http://10.244.0.33:8000/health": dial tcp 10.244.0.33:8000: connect: connection refused
+3m51s       Normal    SuccessfulCreate    replicaset/io-workload-c69cfc99c            Created pod: io-workload-c69cfc99c-m8cr5
+3m51s       Normal    Scheduled           pod/io-workload-c69cfc99c-m8cr5             Successfully assigned workloads/io-workload-c69cfc99c-m8cr5 to minikube
+3m51s       Normal    ScalingReplicaSet   deployment/io-workload                      Scaled up replica set io-workload-c69cfc99c from 0 to 1
+3m50s       Normal    Pulled              pod/io-workload-c69cfc99c-m8cr5             Container image "danielandersonss/poi-io:1.1.0" already present on machine and can be accessed by the pod
+3m50s       Normal    Created             pod/io-workload-c69cfc99c-m8cr5             Container created
+3m50s       Normal    Started             pod/io-workload-c69cfc99c-m8cr5             Container started
+3m48s       Warning   Unhealthy           pod/io-workload-c69cfc99c-m8cr5             Startup probe failed: Get "http://10.244.0.34:8000/health": dial tcp 10.244.0.34:8000: connect: connection refused
+3m46s       Normal    SuccessfulDelete    replicaset/io-workload-86b5954796           Deleted pod: io-workload-86b5954796-hszww
+3m46s       Normal    Scheduled           pod/io-workload-c69cfc99c-mpnd5             Successfully assigned workloads/io-workload-c69cfc99c-mpnd5 to minikube
+3m46s       Normal    Killing             pod/io-workload-86b5954796-hszww            Stopping container app
+3m46s       Normal    SuccessfulCreate    replicaset/io-workload-c69cfc99c            Created pod: io-workload-c69cfc99c-mpnd5
+3m46s       Normal    ScalingReplicaSet   deployment/io-workload                      Scaled down replica set io-workload-86b5954796 from 2 to 1
+3m46s       Normal    ScalingReplicaSet   deployment/io-workload                      Scaled up replica set io-workload-c69cfc99c from 1 to 2
+3m45s       Normal    Started             pod/io-workload-c69cfc99c-mpnd5             Container started
+3m45s       Normal    Pulled              pod/io-workload-c69cfc99c-mpnd5             Container image "danielandersonss/poi-io:1.1.0" already present on machine and can be accessed by the pod
+3m45s       Normal    Created             pod/io-workload-c69cfc99c-mpnd5             Container created
+3m44s       Warning   Unhealthy           pod/io-workload-c69cfc99c-mpnd5             Startup probe failed: Get "http://10.244.0.35:8000/health": dial tcp 10.244.0.35:8000: connect: connection refused
+3m42s       Normal    Killing             pod/io-workload-86b5954796-vw4kr            Stopping container app
+3m42s       Normal    SuccessfulDelete    replicaset/io-workload-86b5954796           Deleted pod: io-workload-86b5954796-vw4kr
+3m42s       Normal    ScalingReplicaSet   deployment/io-workload                      Scaled down replica set io-workload-86b5954796 from 1 to 0
+--- log do updater
+I1207 20:34:52.963100       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.Pod" totalItems=44
+I1207 20:36:00.954311       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/io-workload-vpa-a"
+I1207 20:36:00.954995       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/io-workload-86b5954796-fsbjj" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:36:00.955061       1 update_priority_calculator.go:145] "Not updating pod, resource diff too low" pod="workloads/io-workload-86b5954796-t2h4r" updatePriority={"OutsideRecommendedRange":false,"ScaleUp":false,"ResourceDiff":0}
+I1207 20:37:00.957308       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/io-workload-vpa-a"
+I1207 20:37:00.959573       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/io-workload-86b5954796-fsbjj" updatePriority=0.953125 processedRecommendations="app: target: 262144k 100m; uncappedTarget: 262144k 100m;"
+I1207 20:37:00.959841       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/io-workload-86b5954796-t2h4r" updatePriority=0.953125 processedRecommendations="app: target: 262144k 100m; uncappedTarget: 262144k 100m;"
+I1207 20:37:00.960416       1 updater.go:442] "Evicting pod" pod="workloads/io-workload-86b5954796-fsbjj"
+I1207 20:37:01.042719       1 event.go:395] "Event occurred" object="workloads/io-workload-86b5954796-fsbjj" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1207 20:37:01.046951       1 event.go:395] "Event occurred" object="workloads/io-workload-vpa-a" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod io-workload-86b5954796-fsbjj to apply resource recommendation."
+I1207 20:38:00.953254       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/io-workload-vpa-a"
+I1207 20:38:00.953586       1 update_priority_calculator.go:155] "Pod accepted for update" pod="workloads/io-workload-86b5954796-t2h4r" updatePriority=0.953125 processedRecommendations="app: target: 262144k 100m; uncappedTarget: 262144k 100m;"
+I1207 20:38:00.953772       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/io-workload-86b5954796-vw4kr"
+I1207 20:38:00.953872       1 updater.go:442] "Evicting pod" pod="workloads/io-workload-86b5954796-t2h4r"
+I1207 20:38:01.037722       1 event.go:395] "Event occurred" object="workloads/io-workload-86b5954796-t2h4r" fieldPath="" kind="Pod" apiVersion="v1" type="Normal" reason="EvictedByVPA" message="Pod was evicted by VPA Updater to apply resource recommendation."
+I1207 20:38:01.038190       1 event.go:395] "Event occurred" object="workloads/io-workload-vpa-a" fieldPath="" kind="VerticalPodAutoscaler" apiVersion="autoscaling.k8s.io/v1" type="Normal" reason="EvictedPod" message="VPA Updater evicted Pod io-workload-86b5954796-t2h4r to apply resource recommendation."
+I1207 20:39:00.961410       1 pods_restriction_factory.go:184] "Overriding minReplicas from global to per-VPA value" globalMinReplicas=2 vpaMinReplicas=2 vpa="workloads/io-workload-vpa-a"
+I1207 20:39:00.961953       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/io-workload-86b5954796-vw4kr"
+I1207 20:39:00.962092       1 update_priority_calculator.go:141] "Not updating a short-lived pod, request within recommended range" pod="workloads/io-workload-86b5954796-hszww"
+I1207 20:41:27.918975       1 reflector.go:1093] "Watch close" reflector="pkg/mod/k8s.io/client-go@v0.37.1/tools/cache/reflector.go:343" type="*v1.VerticalPodAutoscaler" totalItems=15
+--- pdb
+cpu-workload      1     N/A   1     14d
+io-workload       1     N/A   1     14d
+memory-workload   1     N/A   1     14d
+verticalpodautoscaler.autoscaling.k8s.io "io-workload-vpa-b" deleted from workloads namespace
+deployment.apps/io-workload restarted
+Waiting for deployment "io-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "io-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "io-workload" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "io-workload" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "io-workload" rollout to finish: 1 old replicas are pending termination...
+deployment "io-workload" successfully rolled out
+deployment.apps/io-workload scaled
+
+===== estado final =====
+cpu-workload-bbcbd7f47-swcgh   250m   128Mi   0
+cpu-workload-bbcbd7f47-wq9g9   250m   128Mi   0
+memory-workload-566c4b48bc-66ljc   250m   512Mi   0
+memory-workload-566c4b48bc-9c28t   250m   512Mi   0
+io-workload-dcf58654f-9bsdd   100m   128Mi   0
+io-workload-dcf58654f-pz46m   100m   128Mi   0

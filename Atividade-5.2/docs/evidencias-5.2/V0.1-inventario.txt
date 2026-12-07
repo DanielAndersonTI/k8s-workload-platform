@@ -1,0 +1,138 @@
+
+===== data UTC =====
+2026-12-07T15:21:01Z
+
+===== sistema =====
+vm-atividade5-k8s
+PRETTY_NAME="Ubuntu 24.04.3 LTS"
+6.8.0-151-generic
+
+===== versoes =====
+v1.39.0
+Client Version: v1.37.2
+Kustomize Version: v5.8.1
+docker 29.1.3
+containerd containerd v2.3.4 db8809540e1a7a9da5d518876894933ff55692ab
+metrics-server: registry.k8s.io/metrics-server/metrics-server:v0.9.0@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0
+
+===== no =====
+NAME       STATUS   ROLES           AGE   VERSION   INTERNAL-IP    EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION              CONTAINER-RUNTIME
+minikube   Ready    control-plane   14d   v1.37.0   192.168.49.2   <none>        Debian GNU/Linux 12 (bookworm)   6.8.0-151-generic (amd64)   containerd://2.3.4
+
+===== cota do container do minikube =====
+CpuPeriod=0 CpuQuota=0 Memory=6442450944
+300000 100000
+6442450944
+
+===== capacidade do no =====
+Capacity:
+  cpu:                4
+  ephemeral-storage:  19682557952
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8131756Ki
+  pods:               110
+Allocatable:
+Allocatable:
+  cpu:                4
+  ephemeral-storage:  19682557952
+  hugepages-1Gi:      0
+  hugepages-2Mi:      0
+  memory:             8131756Ki
+  pods:               110
+System Info:
+
+===== recursos alocados no no =====
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests      Limits
+  --------           --------      ------
+  cpu                2150m (53%)   5100m (127%)
+  memory             1956Mi (24%)  5340Mi (67%)
+  ephemeral-storage  0 (0%)        0 (0%)
+  hugepages-1Gi      0 (0%)        0 (0%)
+  hugepages-2Mi      0 (0%)        0 (0%)
+Events:              <none>
+
+===== deployments =====
+NOME              REPLICAS   CPU_REQ   MEM_REQ   CPU_LIM   MEM_LIM
+cpu-workload      2          250m      128Mi     1         512Mi
+io-workload       2          100m      128Mi     500m      512Mi
+memory-workload   2          250m      512Mi     1         1536Mi
+
+===== pods =====
+NAME                               READY   STATUS    RESTARTS      AGE   IP           NODE       NOMINATED NODE   READINESS GATES
+cpu-workload-76bb8bf7c6-58drm      1/1     Running   1 (10d ago)   10d   10.244.0.6   minikube   <none>           <none>
+cpu-workload-76bb8bf7c6-j8rnc      1/1     Running   1 (10d ago)   10d   10.244.0.5   minikube   <none>           <none>
+io-workload-86b5954796-fsbjj       1/1     Running   1 (10d ago)   10d   10.244.0.7   minikube   <none>           <none>
+io-workload-86b5954796-t2h4r       1/1     Running   1 (10d ago)   10d   10.244.0.4   minikube   <none>           <none>
+memory-workload-5c5457c6f6-4pqjp   1/1     Running   1 (10d ago)   10d   10.244.0.2   minikube   <none>           <none>
+memory-workload-5c5457c6f6-nl2tq   1/1     Running   1 (10d ago)   10d   10.244.0.3   minikube   <none>           <none>
+
+===== servicos =====
+NAME              TYPE       CLUSTER-IP       EXTERNAL-IP   PORT(S)          AGE
+cpu-workload      NodePort   10.100.190.228   <none>        8000:30080/TCP   14d
+io-workload       NodePort   10.96.45.20      <none>        8000:30082/TCP   14d
+memory-workload   NodePort   10.110.64.145    <none>        8000:30081/TCP   14d
+
+===== pdb e limitrange =====
+NAME              MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+cpu-workload      1               N/A               1                     13d
+io-workload       1               N/A               1                     13d
+memory-workload   1               N/A               1                     13d
+apiVersion: v1
+kind: LimitRange
+metadata:
+  annotations:
+    kubectl.kubernetes.io/last-applied-configuration: |
+      {"apiVersion":"v1","kind":"LimitRange","metadata":{"annotations":{},"labels":{"app.kubernetes.io/part-of":"workload-platform"},"name":"workload-defaults","namespace":"workloads"},"spec":{"limits":[{"default":{"cpu":"500m","memory":"512Mi"},"defaultRequest":{"cpu":"100m","memory":"128Mi"},"type":"Container"}]}}
+  creationTimestamp: "2026-11-23T20:29:20Z"
+  labels:
+    app.kubernetes.io/part-of: workload-platform
+  name: workload-defaults
+  namespace: workloads
+  resourceVersion: "19529"
+  uid: 2a217e5d-63d9-49be-8963-20e1a5707f61
+spec:
+  limits:
+  - default:
+      cpu: 500m
+      memory: 512Mi
+    defaultRequest:
+      cpu: 100m
+      memory: 128Mi
+    type: Container
+
+===== estado do autoscaling =====
+No resources found in workloads namespace.
+sem CRD de VPA
+horizontalpodautoscalers            hpa          autoscaling/v2                    true         HorizontalPodAutoscaler
+
+===== metrics-server =====
+NAME                     SERVICE                      AVAILABLE   AGE
+v1beta1.metrics.k8s.io   kube-system/metrics-server   True        14d
+NAME       CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+minikube   384m         9%       737Mi           9%          
+POD                                NAME   CPU(cores)   MEMORY(bytes)   
+cpu-workload-76bb8bf7c6-58drm      app    1m           18Mi            
+cpu-workload-76bb8bf7c6-j8rnc      app    1m           18Mi            
+io-workload-86b5954796-fsbjj       app    1m           18Mi            
+io-workload-86b5954796-t2h4r       app    1m           18Mi            
+memory-workload-5c5457c6f6-4pqjp   app    1m           18Mi            
+memory-workload-5c5457c6f6-nl2tq   app    1m           18Mi            
+
+===== endpoints locais (portas mapeadas no docker) =====
+local 8000 200 0.003007s
+local 8001 200 0.003837s
+local 8002 200 0.002756s
+
+===== endpoints pelo balanceador =====
+vip 8600 200 0.008137s
+vip 8601 200 0.006355s
+vip 8602 200 0.006393s
+
+===== contadores internos de um pod =====
+{"profile": "cpu", "max_concurrency": 32, "uptime_seconds": 921502.195, "requests": 1, "ok": 1, "rejected_503": 0, "failed": 0, "completed": 1, "inflight": 0, "max_inflight": 1, "wait_seconds_total": 3.2e-05, "work_seconds_total": 0.04281, "mean_wait_ms": 0.032, "mean_work_ms": 42.81, "max_work_ms": 42.81}
+
+===== fim =====
+2026-12-07T15:21:04Z
