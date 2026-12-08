@@ -1,0 +1,89 @@
+# V4.6 - ferramenta de carga: versao, comandos e resumo
+# data UTC: 2026-12-08, entre 01:05 e 01:33
+# origem: VM vm-atividade5-k8s, acesso SSH pela porta 2223
+# saidas completas: V4.1-gerador-perfis.txt, V4.4-controle-externo.txt,
+# V4.5-repeticao-io.txt
+
+## versoes e digests
+
+Python 3.12.3
+61e7fa006e45338d94bacad4225245aa6d34c14ac147e3a4480bb38e9096dc23  gerador.py
+b1bb504333f3dbc5c189f6aa7e157af18663f16ebf85038c243d67b73c901639  resumo.py
+dd811ba22390b1fcbd3480102f9ed0bd19a4398b48922d16c0ad1ca46d46d6f6  perfis-carga.sh
+fe0f4b27456f101ae6395767e5408e25c0f8b878b23c3045fe511c9ee19a9d97  40-validar-perfis.sh
+6f1b3ab83d5fac658a6f5b78edde1a6db4d2d093a528cb4a9e2b75d000971338  41-controle-externo.sh
+304f0b4e09fbcfef3a45c45c996cd5807651487cd0d61936add3d0a668fe7284  42-repeticao-io.sh
+
+## comandos
+
+# copia dos scripts do host para a VM (executado no host)
+scp -i chave -P 2223 perfis-carga.sh resumo.py 40-validar-perfis.sh 41-controle-externo.sh 42-repeticao-io.sh ubuntu@150.165.85.77:~/a52/scripts/
+
+# V4.1 a V4.3 (executado na VM, em segundo plano)
+bash ~/a52/scripts/40-validar-perfis.sh > /tmp/v4a.log 2>&1
+
+# chamadas curtas da V4.1, uma por porta externa
+python3 gerador.py --url http://150.165.85.77:8600/health --rate 2 --workers 2 --duration 5 --out /tmp/v41-8600.csv
+python3 gerador.py --url http://150.165.85.77:8601/health --rate 2 --workers 2 --duration 5 --out /tmp/v41-8601.csv
+python3 gerador.py --url http://150.165.85.77:8602/health --rate 2 --workers 2 --duration 5 --out /tmp/v41-8602.csv
+
+# V4.3, uma janela por aplicacao e nivel (executado na VM)
+python3 gerador.py --url http://127.0.0.1:PORTA/work?size=SIZE --rate TAXA --workers CONEXOES --duration 60 --out /tmp/v43-APP-NIVEL.csv
+python3 resumo.py /tmp/v43-APP-NIVEL.csv --skip 5
+
+# V4.4 e V4.5 (executado na VM, em segundo plano)
+bash ~/a52/scripts/41-controle-externo.sh > /tmp/v4b.log 2>&1
+bash ~/a52/scripts/42-repeticao-io.sh > /tmp/v4c.log 2>&1
+
+## perfis
+
+aplicacao        nivel  taxa_rps  conexoes work_size
+cpu-workload     medio         8         8        10
+cpu-workload     alto         40         8        10
+memory-workload  medio         8         8        32
+memory-workload  alto         40         8        32
+io-workload      medio        20         8      1024
+io-workload      alto        150        18      1024
+fases: aquecimento 180s, regime 360s, recuperacao 300s
+
+## V4.3: niveis, 60 s por janela, corte de 5 s, duas replicas, caminho direto
+
+aplicacao        nivel  oferta  vazao   p50_ms  p95_ms  amostras  erros
+cpu-workload     medio       8    8.09   182.53  450.33       438      0
+cpu-workload     alto       40   25.76   222.75  599.09      1406      0
+memory-workload  medio       8    8.12   175.75  304.95       440      0
+memory-workload  alto       40   34.46   159.40  370.70      1893      1
+io-workload      medio      20   20.11    19.31   40.14      1096      0
+io-workload      alto      150  148.49    13.94   60.77      8162      0
+
+## V4.4: serie principal, 45 s por janela, corte de 5 s, duas replicas
+
+aplicacao        nivel  via       vazao   p50_ms  p95_ms  amostras  erros
+cpu-workload     medio  direto     8.12   216.10  439.16       318      0
+cpu-workload     medio  externo    8.07   230.15  433.10       316      0
+cpu-workload     alto   externo   25.49   223.03  642.10      1020      0
+cpu-workload     alto   direto    24.99   238.92  609.97       999      0
+memory-workload  medio  direto     8.03   163.83  311.60       316      0
+memory-workload  medio  externo    8.13   179.59  294.94       318      0
+memory-workload  alto   externo   34.75   164.66  343.96      1380      0
+memory-workload  alto   direto    33.39   173.34  388.87      1330      1
+io-workload      medio  direto    20.15    15.05   24.55       800      0
+io-workload      medio  externo   20.15    23.14   34.14       800      0
+io-workload      alto   externo  126.13    49.56  242.30      5041      0
+io-workload      alto   direto   134.16    22.77  209.85      5367      1
+
+## V4.5: repeticao de I/O com ordem invertida, 45 s por janela
+
+aplicacao     nivel  via       vazao   p50_ms  p95_ms  amostras  erros
+io-workload   medio  direto    20.15    18.62   31.40       800      0
+io-workload   medio  externo   20.16    23.64   36.55       800      0
+io-workload   alto   direto   137.91    20.74  190.03      5507      0
+io-workload   alto   externo  129.08    48.21  215.18      5161      0
+
+## estado final, 2026-12-08T01:33:38Z
+
+- deployments: cpu-workload 2/2, memory-workload 2/2, io-workload 2/2
+- seis pods prontos, zero reinicios, todos no no minikube
+- nenhum HPA ou VPA no namespace workloads
+- requests restaurados: 250m/128Mi, 250m/512Mi e 100m/128Mi
+- VIP 8600, 8601 e 8602 em 200

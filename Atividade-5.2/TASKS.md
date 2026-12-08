@@ -75,12 +75,12 @@ política de HPA fica aplicada no mesmo alvo durante esta fase.
 
 | ID | Tarefa | Depende de | Concluída quando | Status |
 | --- | --- | --- | --- | --- |
-| V4.1 | Instalar o gerador de carga na máquina auxiliar | V0.1 | ferramenta responde contra as três URLs | pendente |
-| V4.2 | Definir os perfis de carga por aplicação e por nível | V0.7 | perfis escritos, com taxa, duração e `/work` | pendente |
-| V4.3 | Validar que os níveis geram demanda distinta | V4.2 | vazão e latência medidos nos dois níveis | pendente |
-| V4.4 | Criar a série de controle direto nas NodePorts | V4.3 | mesma carga executada sem o balanceador | pendente |
-| V4.5 | Conferir que o caminho externo não é o gargalo | V4.4 | latência do controle comparada à do caminho externo | pendente |
-| V4.6 | Registrar as evidências da ferramenta | V4.5 | versão, comandos e saídas registrados | pendente |
+| V4.1 | Instalar o gerador de carga na máquina auxiliar | V0.1 | ferramenta responde contra as três URLs | concluída |
+| V4.2 | Definir os perfis de carga por aplicação e por nível | V0.7 | perfis escritos, com taxa, duração e `/work` | concluída |
+| V4.3 | Validar que os níveis geram demanda distinta | V4.2 | vazão e latência medidos nos dois níveis | concluída |
+| V4.4 | Criar a série de controle direto nas NodePorts | V4.3 | mesma carga executada sem o balanceador | concluída |
+| V4.5 | Conferir que o caminho externo não é o gargalo | V4.4 | latência do controle comparada à do caminho externo | concluída |
+| V4.6 | Registrar as evidências da ferramenta | V4.5 | versão, comandos e saídas registrados | concluída |
 
 ## V5: experimentos
 
@@ -89,66 +89,70 @@ copiado. Entre janelas, o cluster volta às duas réplicas e ao estado da 5.1.
 
 | ID | Tarefa | Depende de | Concluída quando | Status |
 | --- | --- | --- | --- | --- |
-| V5.1 | Janela de linha de base, dois níveis | V4.6 | dados das três aplicações nos dois níveis | pendente |
-| V5.2 | Janela HPA-A, dois níveis | V2.9, V5.1 | dados com réplicas, latência e vazão | pendente |
-| V5.3 | Janela HPA-B, dois níveis | V5.2 | dados com réplicas, latência e vazão | pendente |
-| V5.4 | Janela VPA-A, dois níveis | V3.9, V5.3 | dados com recomendação, reinícios e pods | pendente |
-| V5.5 | Janela VPA-B, dois níveis | V5.4 | dados com recomendação e pods | pendente |
-| V5.6 | Repetir as células de carga alta | V5.1 a V5.5 | 15 execuções repetidas com identificador próprio | pendente |
-| V5.7 | Restaurar o estado entre as janelas | V5.1 a V5.6 | duas réplicas, sem HPA nem VPA ativos | pendente |
-| V5.8 | Guardar o snapshot YAML das políticas por janela | V5.1 a V5.6 | cópia no início e no fim de cada janela | pendente |
-| V5.9 | Registrar a linha do tempo em UTC | V5.1 a V5.6 | início, fim e reinícios anotados | pendente |
-| V5.10 | Conferir o estado final e limpar objetos de teste | V5.9 | cluster igual ao da 5.1 | pendente |
-| V5.11 | Registrar as evidências de cada janela | V5.10 | saídas sanitizadas por janela | pendente |
+| V5.1 | Janela de linha de base, dois níveis | V4.6 | dados das três aplicações nos dois níveis | concluída |
+| V5.2 | Janela HPA-A, dois níveis | V2.9, V5.1 | dados com réplicas, latência e vazão | concluída |
+| V5.3 | Janela HPA-B, dois níveis | V5.2 | dados com réplicas, latência e vazão | concluída |
+| V5.4 | Janela VPA-A, dois níveis | V3.9, V5.3 | dados com recomendação, reinícios e pods | concluída |
+| V5.5 | Janela VPA-B, dois níveis | V5.4 | dados com recomendação e pods | concluída |
+| V5.6 | Repetir as células de carga alta | V5.1 a V5.5 | 15 execuções repetidas com identificador próprio | concluída |
+| V5.7 | Restaurar o estado entre as janelas | V5.1 a V5.6 | duas réplicas, sem HPA nem VPA ativos | concluída |
+| V5.8 | Guardar o snapshot YAML das políticas por janela | V5.1 a V5.6 | cópia no início e no fim de cada janela | concluída |
+| V5.9 | Registrar a linha do tempo em UTC | V5.1 a V5.6 | início, fim e reinícios anotados | concluída |
+| V5.10 | Conferir o estado final e limpar objetos de teste | V5.9 | cluster igual ao da 5.1 | concluída |
+| V5.11 | Registrar as evidências de cada janela | V5.10 | saídas sanitizadas por janela | concluída |
 
 ## V6: consolidação dos dados
 
 | ID | Tarefa | Depende de | Concluída quando | Status |
 | --- | --- | --- | --- | --- |
-| V6.1 | Consolidar uma tabela por execução | V5.11 | tabela com configuração, nível, réplicas, latência, vazão, CPU e memória | pendente |
-| V6.2 | Calcular dispersão, percentis e número de amostras | V6.1 | p50, p95, média e desvio por célula | pendente |
-| V6.3 | Conferir o escopo de cada número | V6.2 | cada coluna diz o que mede e de qual execução vem | pendente |
-| V6.4 | Verificar integridade: somas, duplicatas e faltas | V6.2 | nenhuma execução ausente ou repetida sem marca | pendente |
-| V6.5 | Preservar os dados brutos | V6.1 | saídas originais versionadas | pendente |
+| V6.1 | Consolidar uma tabela por execução | V5.11 | tabela com configuração, nível, réplicas, latência, vazão, CPU e memória | concluída |
+| V6.2 | Calcular dispersão, percentis e número de amostras | V6.1 | p50, p95, média e desvio por célula | concluída |
+| V6.3 | Conferir o escopo de cada número | V6.2 | cada coluna diz o que mede e de qual execução vem | concluída |
+| V6.4 | Verificar integridade: somas, duplicatas e faltas | V6.2 | nenhuma execução ausente ou repetida sem marca | concluída |
+| V6.5 | Preservar os dados brutos | V6.1 | saídas originais versionadas | concluída |
 
 ## V7: gráficos e análise
 
 | ID | Tarefa | Depende de | Concluída quando | Status |
 | --- | --- | --- | --- | --- |
-| V7.1 | Gráfico de réplicas ao longo do tempo | V6.5 | figura por configuração e aplicação | pendente |
-| V7.2 | Gráfico de latência e vazão sob carga | V6.5 | figura comparando níveis e configurações | pendente |
-| V7.3 | Gráfico de CPU e memória usadas e requisitadas | V6.5 | figura com uso e reserva por configuração | pendente |
-| V7.4 | Comparar com as hipóteses | V7.1 a V7.3 | cada hipótese confirmada ou refutada com dado | pendente |
-| V7.5 | Analisar a eficiência da alocação | V7.3 | relação entre requests e uso por configuração | pendente |
-| V7.6 | Escrever as ameaças à validade | V7.4 | limitações do nó único e das janelas registradas | pendente |
-| V7.7 | Revisar a qualidade dos gráficos | V7.1 a V7.3 | eixos com unidade, legenda, n e leitura em impressão | pendente |
+| V7.1 | Gráfico de réplicas ao longo do tempo | V6.5 | figura por configuração e aplicação | concluída |
+| V7.2 | Gráfico de latência e vazão sob carga | V6.5 | figura comparando níveis e configurações | concluída |
+| V7.3 | Gráfico de CPU e memória usadas e requisitadas | V6.5 | figura com uso e reserva por configuração | concluída |
+| V7.4 | Comparar com as hipóteses | V7.1 a V7.3 | cada hipótese confirmada ou refutada com dado | concluída |
+| V7.5 | Analisar a eficiência da alocação | V7.3 | relação entre requests e uso por configuração | concluída |
+| V7.6 | Escrever as ameaças à validade | V7.4 | limitações do nó único e das janelas registradas | concluída |
+| V7.7 | Revisar a qualidade dos gráficos | V7.1 a V7.3 | eixos com unidade, legenda, n e leitura em impressão | concluída |
 
 ## V8: documento de entrega
 
 | ID | Tarefa | Depende de | Concluída quando | Status |
 | --- | --- | --- | --- | --- |
-| V8.1 | Seção 1, instalação e configuração dos serviços | V1.6 | texto com versões, comandos e evidências | pendente |
-| V8.2 | Seção 2, políticas horizontal e vertical | V2.9, V3.9 | doze políticas descritas e justificadas | pendente |
-| V8.3 | Seção 3, testes de carga e análise | V7.6 | metodologia, cenários, resultados e conclusão | pendente |
-| V8.4 | Inserir figuras e tabelas no formato | V8.3 | figuras numeradas e citadas no texto | pendente |
-| V8.5 | Escrever o glossário e o apêndice de comandos | V8.3 | termos definidos e comandos na ordem de uso | pendente |
-| V8.6 | Revisar a escrita | V8.4 | concordância, voz e números com escopo conferidos | pendente |
-| V8.7 | Conferir a matriz de rastreabilidade contra a árvore | V8.6 | cada requisito aponta para artefato existente | pendente |
-| V8.8 | Exportar o PDF e revisar | V8.7 | PDF compila e o texto confere com os dados | pendente |
-| V8.9 | Conferir o link público do documento | V8.8 | abre sem login e sem pedido de acesso | pendente |
+| V8.1 | Seção 1, instalação e configuração dos serviços | V1.6 | texto com versões, comandos e evidências | concluída |
+| V8.2 | Seção 2, políticas horizontal e vertical | V2.9, V3.9 | doze políticas descritas e justificadas | concluída |
+| V8.3 | Seção 3, testes de carga e análise | V7.6 | metodologia, cenários, resultados e conclusão | concluída |
+| V8.4 | Inserir figuras e tabelas no formato | V8.3 | figuras numeradas e citadas no texto | concluída |
+| V8.5 | Escrever o glossário e o apêndice de comandos | V8.3 | termos definidos e comandos na ordem de uso | concluída |
+| V8.6 | Revisar a escrita | V8.4 | concordância, voz e números com escopo conferidos | concluída |
+| V8.7 | Conferir a matriz de rastreabilidade contra a árvore | V8.6 | cada requisito aponta para artefato existente | concluída |
+| V8.8 | Exportar o PDF e revisar | V8.7 | PDF compila e o texto confere com os dados | pendente (manual: exportar o PDF a partir do Word) |
+| V8.9 | Conferir o link público do documento | V8.8 | abre sem login e sem pedido de acesso | pendente (manual: após o PDF) |
+
+O texto-base das três seções é `docs/atividade-5.2/relatorio-5.2.md`, em Markdown,
+com 19 tabelas, três figuras e o apêndice de comandos. A montagem no Word parte
+dele; o PDF e o link público ficam com Daniel.
 
 ## V9: repositório e entrega
 
 | ID | Tarefa | Depende de | Concluída quando | Status |
 | --- | --- | --- | --- | --- |
-| V9.1 | Mover manifestos, scripts, dados e figuras para o repositório | V8.8 | conteúdo versionado em `k8s-workload-platform` | pendente |
-| V9.2 | Atualizar o README do repositório | V9.1 | a 5.2 aparece na estrutura e no uso | pendente |
-| V9.3 | Conferir que não há credenciais nem dados sensíveis | V9.1 | busca por senha, token e chave sem resultado | pendente |
-| V9.4 | Restaurar o ambiente e registrar o estado final | V5.10, V9.1 | seis pods `Running` e três URLs em 200 | pendente |
-| V9.5 | Responder ao formulário | V8.9 | todos os campos preenchidos, com links públicos | pendente |
-| V9.6 | Ensaiar a demonstração e cronometrar | V9.1 | HPA e VPA demonstrados uma vez | pendente |
-| V9.7 | Preparar o roteiro de reserva da demonstração | V9.6 | evidências e gráficos separados para uso sem cluster | pendente |
-| V9.8 | Fazer o push final e conferir os links | V9.5 | repositório e documento acessíveis sem login | pendente |
+| V9.1 | Mover manifestos, scripts, dados e figuras para o repositório | V8.8 | conteúdo versionado em `k8s-workload-platform` | concluída (árvore em `Atividade-5.2/`; `git add` e commit manuais) |
+| V9.2 | Atualizar o README do repositório | V9.1 | a 5.2 aparece na estrutura e no uso | concluída |
+| V9.3 | Conferir que não há credenciais nem dados sensíveis | V9.1 | busca por senha, token e chave sem resultado | concluída |
+| V9.4 | Restaurar o ambiente e registrar o estado final | V5.10, V9.1 | seis pods `Running` e três URLs em 200 | concluída |
+| V9.5 | Responder ao formulário | V8.9 | todos os campos preenchidos, com links públicos | pendente (manual: Daniel) |
+| V9.6 | Ensaiar a demonstração e cronometrar | V9.1 | HPA e VPA demonstrados uma vez | pendente (manual: ensaio em sala) |
+| V9.7 | Preparar o roteiro de reserva da demonstração | V9.6 | evidências e gráficos separados para uso sem cluster | pendente (manual: depende do ensaio) |
+| V9.8 | Fazer o push final e conferir os links | V9.5 | repositório e documento acessíveis sem login | pendente (manual: push de Daniel) |
 
 ## V10: demonstração em sala
 

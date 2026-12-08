@@ -1,0 +1,79 @@
+V9.3 - Varredura de credenciais
+Data UTC: 2026-12-08T17:25:06Z
+Commit de referencia: aaf3f45 (branch main)
+Escopo: diretorio de trabalho completo, incluindo a arvore nao rastreada
+Atividade-5.2/ (33 entradas em git status), nomes de arquivo e historico de
+commits do repositorio k8s-workload-platform.
+
+COMANDOS EQUIVALENTES
+
+  cd k8s-workload-platform
+  grep -RInE "BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY" .
+  grep -RInEi "(password|passwd|senha)[[:space:]]*[:=]" .
+  grep -RInEi "(token|secret|api[_-]?key)[[:space:]]*[:=]" .
+  grep -RInE "adminPass|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}" .
+  find . -type f \( -name "docker.env" -o -name "clouds.yaml" \
+    -o -name "openrc.sh" -o -name "session.env" -o -name "*.pem" \
+    -o -name "*.key" \) -print
+  git log --all --diff-filter=D --name-only --pretty=format: | sort -u
+  git log --all -S"BEGIN RSA PRIVATE KEY" --oneline
+
+RESULTADO POR VERIFICACAO
+
+  Chave privada no conteudo ................ nenhum arquivo; a unica linha com
+                                             a expressao e o comando deste
+                                             proprio registro
+  Atribuicao de senha ...................... nenhuma ocorrencia
+  Atribuicao de token, secret ou API key ... oito linhas em oito arquivos, todas
+                                             sem valor (ver abaixo)
+  adminPass ................................ cinco mencoes textuais, sem valor
+  Chaves de nuvem e de provedor ............ nenhuma ocorrencia
+  docker.env, clouds.yaml, openrc.sh,
+  session.env, *.pem, *.key ................ nenhum arquivo, inclusive em
+                                             Atividade-5.2/
+  Arquivos sensiveis removidos no historico  nenhum
+  Chaves privadas no historico ............. nenhum commit
+  docker.env.example ....................... apenas marcadores, token vazio
+  .gitignore da raiz ....................... cobre docker.env, .env, clouds.yaml,
+                                             *openrc*.sh, session.env, vdi.env,
+                                             *.pem, *.key, __pycache__ e *.pyc
+
+OCORRENCIAS DE TOKEN, SECRET OU API KEY
+
+As oito linhas nao contem credencial:
+
+  README.md:142 ............................ "needs a Docker Hub token", texto
+  docker.env.example:6 ..................... DOCKERHUB_TOKEN=, valor vazio
+  scripts/05-images.sh:23 .................. referencia a variavel de ambiente
+  k8s/cpu-deployment.yaml:29 ............... automountServiceAccountToken: false
+  k8s/io-deployment.yaml:29 ................ mesmo campo
+  k8s/memory-deployment.yaml:29 ............ mesmo campo
+  manifests/vpa-teste/smoke.yaml:20 ........ mesmo campo
+  manifests/vpa/instalacao/
+    admission-controller-deployment.yaml:63  secret: secretName, referencia ao
+                                             Secret vpa-tls-certs
+
+As cinco ocorrencias em Atividade-5.2/ sao nomes de campo da API do Kubernetes
+ou referencias a objeto, nao valores.
+
+MENCOES VERIFICADAS DE adminPass
+
+Tres mencoes estao em docs/execucao-atividade5/T2.3.md,
+docs/evidencias/T2.3-vm-show.txt e docs/evidencias/README.md. As duas primeiras
+registram que o campo foi omitido; a terceira descreve a regra de sanitizacao.
+Outras duas estao em Atividade-5.2/docs/atividade-5.2/V9.1-publicacao.md e neste
+registro, como descricao do criterio. Nenhuma linha contem o valor do campo.
+
+LIMPEZA PENDENTE
+
+Atividade-5.2/scripts/__pycache__/ tem cinco arquivos .pyc. O .gitignore da raiz
+cobre o diretorio, confirmado com git check-ignore, entao o `git add
+Atividade-5.2` nao os inclui. A remocao e opcional; fica registrada para a
+conferencia do `git status` antes do commit.
+
+LIMITE DA VARREDURA
+
+A varredura cobre o conteudo textual do repositorio e o historico de commits. Ela
+nao cobre arquivos fora do repositorio, como a chave SSH usada no acesso a VM e o
+docker.env local, que o .gitignore mantem fora do controle de versao. Esses
+arquivos nao sao copiados para a entrega.

@@ -1,0 +1,17 @@
+estado final em 2026-12-08T12:52:56Z
+NAME                              READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                              SELECTOR
+deployment.apps/cpu-workload      2/2     2            2           14d   app          danielandersonss/poi-cpu:1.1.0      app.kubernetes.io/name=cpu-workload
+deployment.apps/io-workload       2/2     2            2           14d   app          danielandersonss/poi-io:1.1.0       app.kubernetes.io/name=io-workload
+deployment.apps/memory-workload   2/2     2            2           14d   app          danielandersonss/poi-memory:1.1.0   app.kubernetes.io/name=memory-workload
+
+NAME                                   READY   STATUS        RESTARTS   AGE   IP             NODE       NOMINATED NODE   READINESS GATES
+pod/cpu-workload-578bddbcf8-f6g4d      1/1     Running       0          21s   10.244.0.188   minikube   <none>           <none>
+pod/cpu-workload-578bddbcf8-t7ms2      1/1     Running       0          24s   10.244.0.184   minikube   <none>           <none>
+pod/io-workload-57dcf95bb8-mkgnv       1/1     Running       0          19s   10.244.0.189   minikube   <none>           <none>
+pod/io-workload-57dcf95bb8-tknld       1/1     Running       0          24s   10.244.0.186   minikube   <none>           <none>
+pod/io-workload-dd549f86-bw5vr         1/1     Terminating   0          15m   10.244.0.183   minikube   <none>           <none>
+pod/memory-workload-5b9c995fd8-dd54d   1/1     Running       0          24s   10.244.0.185   minikube   <none>           <none>
+pod/memory-workload-5b9c995fd8-mrm7d   1/1     Running       0          21s   10.244.0.187   minikube   <none>           <none>
+porta 8000 /health -> 200
+porta 8001 /health -> 200
+porta 8002 /health -> 200

@@ -1,0 +1,19 @@
+{
+  "run_id": "20261208T0644-memory-vpaa-medio-r1",
+  "config": "vpaa",
+  "app": "memory-workload",
+  "level": "medio",
+  "repetition": "r1",
+  "rate_rps": 8,
+  "workers": 8,
+  "work_size": 32,
+  "phase_seconds": {
+    "warmup": 180,
+    "steady": 360,
+    "recovery": 300
+  },
+  "start_utc": "20261208T0644",
+  "url": "http://127.0.0.1:8001/work?size=32",
+  "image": "danielandersonss/poi-memory:1.1.0 ",
+  "namespace": "workloads"
+}

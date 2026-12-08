@@ -1,0 +1,58 @@
+apiVersion: v1
+items:
+- apiVersion: autoscaling.k8s.io/v1
+  kind: VerticalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"memory-workload","app.kubernetes.io/part-of":"workload-platform"},"name":"memory-workload-vpa-b","namespace":"workloads"},"spec":{"resourcePolicy":{"containerPolicies":[{"containerName":"*","controlledValues":"RequestsOnly","maxAllowed":{"cpu":"1","memory":"1536Mi"},"minAllowed":{"cpu":"50m","memory":"32Mi"}}]},"targetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"memory-workload"},"updatePolicy":{"updateMode":"Off"}}}
+    creationTimestamp: "2026-12-08T08:12:59Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: memory-workload
+      app.kubernetes.io/part-of: workload-platform
+    name: memory-workload-vpa-b
+    namespace: workloads
+    resourceVersion: "1156884"
+    uid: b0cf1fe0-f4a0-4e67-81a6-7c0f3aa2d5da
+  spec:
+    resourcePolicy:
+      containerPolicies:
+      - containerName: '*'
+        controlledValues: RequestsOnly
+        maxAllowed:
+          cpu: "1"
+          memory: 1536Mi
+        minAllowed:
+          cpu: 50m
+          memory: 32Mi
+    targetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: memory-workload
+    updatePolicy:
+      updateMode: "Off"
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-08T08:13:04Z"
+      status: "True"
+      type: RecommendationProvided
+    observedGeneration: 1
+    recommendation:
+      containerRecommendations:
+      - containerName: app
+        lowerBound:
+          cpu: 50m
+          memory: 250Mi
+        target:
+          cpu: 203m
+          memory: 250Mi
+        uncappedTarget:
+          cpu: 203m
+          memory: 250Mi
+        upperBound:
+          cpu: "1"
+          memory: "270994285"
+kind: List
+metadata:
+  resourceVersion: ""

@@ -1,0 +1,6 @@
+Integridade da matriz V5
+
+esperadas=45 encontradas=45 ausentes=0 duplicadas=0 inesperadas=0
+janelas_incompletas=0 gerador_rc_nao_zero=0
+
+Nenhuma inconsistencia encontrada.

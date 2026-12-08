@@ -1,0 +1,2 @@
+# Apenas as figuras. A consolidacao e os scripts da matriz usam a biblioteca padrao.
+matplotlib==3.10.9

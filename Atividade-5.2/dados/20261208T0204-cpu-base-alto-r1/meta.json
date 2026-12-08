@@ -1,0 +1,19 @@
+{
+  "run_id": "20261208T0204-cpu-base-alto-r1",
+  "config": "base",
+  "app": "cpu-workload",
+  "level": "alto",
+  "repetition": "r1",
+  "rate_rps": 40,
+  "workers": 8,
+  "work_size": 10,
+  "phase_seconds": {
+    "warmup": 180,
+    "steady": 360,
+    "recovery": 300
+  },
+  "start_utc": "20261208T0204",
+  "url": "http://127.0.0.1:8000/work?size=10",
+  "image": "danielandersonss/poi-cpu:1.1.0 ",
+  "namespace": "workloads"
+}

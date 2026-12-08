@@ -1,0 +1,7 @@
+aplicacao,nivel,taxa_rps,conexoes,work_size
+cpu-workload,medio,8,8,10
+cpu-workload,alto,40,8,10
+memory-workload,medio,8,8,32
+memory-workload,alto,40,8,32
+io-workload,medio,20,8,1024
+io-workload,alto,150,18,1024

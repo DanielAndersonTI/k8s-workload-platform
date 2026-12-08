@@ -1,0 +1,59 @@
+apiVersion: v1
+items:
+- apiVersion: autoscaling.k8s.io/v1
+  kind: VerticalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"cpu-workload","app.kubernetes.io/part-of":"workload-platform"},"name":"cpu-workload-vpa-a","namespace":"workloads"},"spec":{"resourcePolicy":{"containerPolicies":[{"containerName":"*","controlledValues":"RequestsOnly","maxAllowed":{"cpu":"900m","memory":"500Mi"},"minAllowed":{"cpu":"250m","memory":"128Mi"}}]},"targetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"cpu-workload"},"updatePolicy":{"minReplicas":2,"updateMode":"Auto"}}}
+    creationTimestamp: "2026-12-08T06:29:53Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: cpu-workload
+      app.kubernetes.io/part-of: workload-platform
+    name: cpu-workload-vpa-a
+    namespace: workloads
+    resourceVersion: "1150026"
+    uid: 0e9ec128-5efb-40b7-9d49-3b9a721e751f
+  spec:
+    resourcePolicy:
+      containerPolicies:
+      - containerName: '*'
+        controlledValues: RequestsOnly
+        maxAllowed:
+          cpu: 900m
+          memory: 500Mi
+        minAllowed:
+          cpu: 250m
+          memory: 128Mi
+    targetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: cpu-workload
+    updatePolicy:
+      minReplicas: 2
+      updateMode: Auto
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-08T06:30:04Z"
+      status: "True"
+      type: RecommendationProvided
+    observedGeneration: 1
+    recommendation:
+      containerRecommendations:
+      - containerName: app
+        lowerBound:
+          cpu: 250m
+          memory: 250Mi
+        target:
+          cpu: 296m
+          memory: 250Mi
+        uncappedTarget:
+          cpu: 296m
+          memory: 250Mi
+        upperBound:
+          cpu: 900m
+          memory: 250Mi
+kind: List
+metadata:
+  resourceVersion: ""

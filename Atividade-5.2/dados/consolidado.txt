@@ -1,0 +1,59 @@
+Consolidado V5. Regime: do fim do aquecimento ao fim da fase de regime. Recuperacao: do fim do regime ao fim da recuperacao.
+Latencia em ms, vazao em requisicoes por segundo, CPU em milicores somados por pod, memoria em MiB somada por pod.
+
+## cpu-workload
+
+config nivel rep  n      rps     p50      p95      p99 repMax repFim   cpuMed   memMed
+base   medio r1  2880     8.01   141.4    365.1    458.9      2      2      554      115
+base   alto  r1  9701    26.95   213.6    597.9    705.2      2      2     1681      128
+base   alto  r2  10154    28.21   199.6    550.1    684.3      2      2     1696      134
+hpaa   medio r1  2880     8.01    75.7    185.9    266.5      4      4      512      145
+hpaa   alto  r1  14157    39.33    67.7    193.7    297.1      4      4     2098      161
+hpaa   alto  r2  14225    39.52    66.0    178.2    279.3      4      4     2111      151
+hpab   medio r1  2880     8.01   132.4    337.4    438.7      2      2      531      220
+hpab   alto  r1  14178    39.38    67.6    190.8    299.0      4      4     2139      263
+hpab   alto  r2  14216    39.49    67.4    182.5    279.2      4      4     2101      244
+vpaa   medio r1  2880     8.01   123.9    320.7    421.2      2      2      527      121
+vpaa   alto  r1  9829    27.32   208.7    585.0    694.0      2      2     1667      128
+vpaa   alto  r2  9875    27.43   208.3    563.9    695.3      2      2     1673      119
+vpab   medio r1  2880     8.02   129.1    339.6    431.1      2      2      543      118
+vpab   alto  r1  9672    26.88   213.3    589.5    701.0      2      2     1668      135
+vpab   alto  r2  9997    27.78   205.2    557.2    689.3      2      2     1683      132
+
+## memory-workload
+
+config nivel rep  n      rps     p50      p95      p99 repMax repFim   cpuMed   memMed
+base   medio r1  2880     8.01   127.9    247.3    319.2      2      2      440      130
+base   alto  r1  12380    34.39   167.9    359.2    442.4      2      2     1680      187
+base   alto  r2  12512    34.77   162.5    350.3    434.6      2      2     1667      150
+hpaa   medio r1  2880     8.01   113.1    219.6    278.5      3      3      446      173
+hpaa   alto  r1  14294    39.71    70.7    176.5    242.1      4      4     1872      227
+hpaa   alto  r2  14301    39.74    68.1    171.6    240.4      4      4     1851      214
+hpab   medio r1  2880     8.01   138.3    275.5    349.0      2      2      454      176
+hpab   alto  r1  14293    39.70    70.3    182.2    243.1      4      4     1887      237
+hpab   alto  r2  14307    39.75    67.8    173.7    237.3      4      4     1840      238
+vpaa   medio r1  2880     8.01   126.0    261.6    309.3      2      2      447      119
+vpaa   alto  r1  12245    34.03   172.6    369.0    455.3      2      2     1691      169
+vpaa   alto  r2  12709    35.30   159.2    340.4    421.5      2      2     1677      176
+vpab   medio r1  2880     8.01   132.0    266.3    365.2      2      2      460      122
+vpab   alto  r1  12229    33.97   173.6    368.5    464.5      2      2     1677      163
+vpab   alto  r2  12642    35.13   157.9    345.7    431.4      2      2     1667      168
+
+## io-workload
+
+config nivel rep  n      rps     p50      p95      p99 repMax repFim   cpuMed   memMed
+base   medio r1  7200    20.00    12.6     18.2     22.4      2      2      124      112
+base   alto  r1  50101   139.17    20.5    178.5    280.1      2      2      826      125
+base   alto  r2  52920   147.01    13.7     81.6    182.6      2      2      756      120
+hpaa   medio r1  7200    20.00    12.7     17.9     21.6      2      2      127      183
+hpaa   alto  r1  53884   149.68    12.5     19.6     24.5      6      6      783      258
+hpaa   alto  r2  53898   149.72    11.3     16.8     20.7      6      6      730      233
+hpab   medio r1  7199    20.00    12.8     18.5     23.1      2      2      126      107
+hpab   alto  r1  53890   149.69    12.5     18.7     22.9      6      6      837      171
+hpab   alto  r2  53895   149.71    11.9     20.4     29.8      6      6      773      161
+vpaa   medio r1  7199    20.00    12.8     18.2     22.1      2      2      125      110
+vpaa   alto  r1  48378   134.39    24.9    209.7    307.1      2      2      831      124
+vpaa   alto  r2  53488   148.58    12.9     43.9    115.4      2      2      729      125
+vpab   medio r1  7199    20.00    13.1     20.1     24.6      2      2      129      115
+vpab   alto  r1  49766   138.24    24.5    184.1    284.4      2      2      843      124
+vpab   alto  r2  53135   147.60    13.4     61.6    173.7      2      2      748      124

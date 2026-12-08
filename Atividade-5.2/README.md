@@ -41,16 +41,19 @@ pelos dados. Registrar a hipótese evita interpretar o resultado depois de vê-l
 
 Cada item precisa aparecer no repositório ou no documento de entrega.
 
-- [ ] Instalar e configurar os serviços necessários ao HPA e ao VPA.
-- [ ] Configurar duas políticas diferentes de HPA para cada uma das três aplicações.
-- [ ] Configurar duas políticas diferentes de VPA para cada uma das três aplicações.
-- [ ] Documentar a instalação e a configuração dos serviços e das políticas.
-- [ ] Realizar testes de carga com níveis diferentes de demanda.
-- [ ] Coletar tempo de resposta, vazão, uso de CPU, consumo de memória e réplicas.
-- [ ] Comparar as configurações de HPA e VPA e identificar os efeitos de cada mecanismo.
-- [ ] Apresentar gráficos e análises do comportamento sob carga.
-- [ ] Documentar a metodologia, os cenários, os resultados e as conclusões.
+- [x] Instalar e configurar os serviços necessários ao HPA e ao VPA.
+- [x] Configurar duas políticas diferentes de HPA para cada uma das três aplicações.
+- [x] Configurar duas políticas diferentes de VPA para cada uma das três aplicações.
+- [x] Documentar a instalação e a configuração dos serviços e das políticas.
+- [x] Realizar testes de carga com níveis diferentes de demanda.
+- [x] Coletar tempo de resposta, vazão, uso de CPU, consumo de memória e réplicas.
+- [x] Comparar as configurações de HPA e VPA e identificar os efeitos de cada mecanismo.
+- [x] Apresentar gráficos e análises do comportamento sob carga.
+- [x] Documentar a metodologia, os cenários, os resultados e as conclusões.
 - [ ] Adicionar ao GitHub todos os manifestos, scripts e configurações utilizados.
+
+O último item fecha com o commit de Daniel. A árvore já está em `Atividade-5.2/`;
+o `git add` e o `git push` ficam com ele, conforme V9.1.
 
 ## Matriz de rastreabilidade
 
@@ -59,15 +62,15 @@ a árvore final do repositório antes da entrega (V8.8 e V9.5).
 
 | Requisito | Artefato principal | Evidência |
 | --- | --- | --- |
-| Serviços instalados | `atividade-5.2/manifests/vpa/`, `scripts/` | `docs/evidencias-5.2/V1.*` |
-| Políticas de HPA | `atividade-5.2/manifests/hpa/` | `docs/evidencias-5.2/V2.*` |
-| Políticas de VPA | `atividade-5.2/manifests/vpa/` | `docs/evidencias-5.2/V3.*` |
-| Documentação da instalação | seção 1 do documento | `docs/atividade-5.2/V1.*` |
-| Testes de carga | `atividade-5.2/scripts/` e `dados/` | `docs/evidencias-5.2/V4.*` e `V5.*` |
-| Métricas coletadas | `atividade-5.2/dados/` | `docs/evidencias-5.2/V5.*` |
-| Comparação HPA e VPA | seção 3 do documento | `docs/atividade-5.2/V7.*` |
-| Gráficos | `atividade-5.2/figuras/` | `docs/atividade-5.2/V7.*` |
-| Metodologia e conclusões | seção 3 do documento | `docs/atividade-5.2/V7.*` |
+| Serviços instalados | `manifests/vpa/instalacao/`, `scripts/` | `docs/evidencias-5.2/V1.*` |
+| Políticas de HPA | `manifests/hpa/` | `docs/evidencias-5.2/V2.*` |
+| Políticas de VPA | `manifests/vpa/politicas/` | `docs/evidencias-5.2/V3.*` |
+| Documentação da instalação | seção 1 de `docs/atividade-5.2/relatorio-5.2.md` | `docs/atividade-5.2/V1.*` |
+| Testes de carga | `scripts/` e `dados/` | `dados/perfis.csv`, `docs/evidencias-5.2/V4.*` |
+| Métricas coletadas | `dados/` | `dados/consolidado.csv`, `dados/integridade.txt` |
+| Comparação HPA e VPA | seção 3 de `docs/atividade-5.2/relatorio-5.2.md` | `dados/analise.csv`, `dados/analise.txt` |
+| Gráficos | `figuras/` | `figuras/fig-1` a `fig-3`, `dados/pontos-figuras.csv` |
+| Metodologia e conclusões | seção 3 de `docs/atividade-5.2/relatorio-5.2.md` | `docs/atividade-5.2/V7.6-ameacas-validade.md` |
 | Arquivos no GitHub | repositório `k8s-workload-platform` | histórico de commits |
 
 ## Documento de entrega
@@ -81,6 +84,11 @@ O documento segue o modelo com três seções.
 A seção 3 contém metodologia, cenários, resultados, análise comparativa, ameaças
 à validade e conclusão. As figuras são numeradas e citadas no texto, e as tabelas
 indicam a unidade e o escopo de cada número.
+
+O texto-base está em `docs/atividade-5.2/relatorio-5.2.md`, em Markdown, com 19
+tabelas, três figuras, referências, glossário e apêndice de comandos. A montagem
+no Word parte desse arquivo; o PDF e o link público são etapas manuais (V8.8 e
+V8.9).
 
 ## Formulário
 
@@ -216,14 +224,16 @@ O trabalho continua no repositório `k8s-workload-platform`, que contém a 5.1. 
 pasta local `Atividade-5.2` concentra o rascunho até a publicação.
 
 ```text
-atividade-5.2/
-  manifests/hpa/          seis políticas, dois arquivos por aplicação
-  manifests/vpa/          seis políticas, dois arquivos por aplicação
-  scripts/                carga, coleta, consolidação e gráficos
-  dados/                  saída bruta por execução e a tabela consolidada
-  figuras/                gráficos usados no documento
-docs/atividade-5.2/       um registro por tarefa, como na 5.1
-docs/evidencias-5.2/      saídas reais e sanitizadas
+Atividade-5.2/
+  manifests/hpa/              seis políticas, dois arquivos por aplicação
+  manifests/vpa/instalacao/   seis arquivos de instalação do VPA
+  manifests/vpa/politicas/    seis políticas, dois arquivos por aplicação
+  manifests/vpa-teste/        manifesto de validação em modo Off
+  scripts/                    carga, coleta, consolidação e gráficos
+  dados/                      saída bruta por execução e a tabela consolidada
+  figuras/                    gráficos usados no documento
+  docs/atividade-5.2/         registros por tarefa e relatório
+  docs/evidencias-5.2/        saídas reais e sanitizadas
 ```
 
 ## Capacidade e decisões de projeto

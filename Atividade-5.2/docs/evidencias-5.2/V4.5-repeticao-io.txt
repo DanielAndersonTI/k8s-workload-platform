@@ -1,0 +1,47 @@
+
+===== estado fixo antes da repeticao =====
+No resources found
+No resources found
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+io-workload   2/2     2            2           14d
+
+===== V4.5 io-workload nivel=medio via=direto taxa=20rps conexoes=8 size=1024 duracao=45s =====
+inicio 2026-12-08T01:28:44Z
+python3 gerador.py --url http://127.0.0.1:8002/work?size=1024 --rate 20 --workers 8 --duration 45 --out /tmp/v45-io-medio-direto.csv
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=20.00 workers=8 duracao_s=45.0 requisicoes=904 erros=0 rejeitados_503=0 rps=19.97 p50_ms=19.20 p95_ms=32.58 p99_ms=38.83 max_ms=46.01
+--- resumo com corte de 5s
+corte_s=5.0 amostras=800 rps=20.15 p50_ms=18.62 p95_ms=31.40 p99_ms=38.47 max_ms=46.01 media_ms=19.88 erros=0 200=800
+fim 2026-12-08T01:29:30Z
+
+===== V4.5 io-workload nivel=medio via=externo taxa=20rps conexoes=8 size=1024 duracao=45s =====
+inicio 2026-12-08T01:29:40Z
+python3 gerador.py --url http://150.165.85.77:8602/work?size=1024 --rate 20 --workers 8 --duration 45 --out /tmp/v45-io-medio-externo.csv
+resumo url=http://150.165.85.77:8602/work?size=1024 rate=20.00 workers=8 duracao_s=45.0 requisicoes=904 erros=0 rejeitados_503=0 rps=19.98 p50_ms=24.04 p95_ms=39.39 p99_ms=91.50 max_ms=104.66
+--- resumo com corte de 5s
+corte_s=5.0 amostras=800 rps=20.16 p50_ms=23.64 p95_ms=36.55 p99_ms=92.66 max_ms=104.66 media_ms=25.45 erros=0 200=800
+fim 2026-12-08T01:30:25Z
+
+===== V4.5 io-workload nivel=alto via=direto taxa=150rps conexoes=18 size=1024 duracao=45s =====
+inicio 2026-12-08T01:30:50Z
+python3 gerador.py --url http://127.0.0.1:8002/work?size=1024 --rate 150 --workers 18 --duration 45 --out /tmp/v45-io-alto-direto.csv
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=150.00 workers=18 duracao_s=45.0 requisicoes=6226 erros=0 rejeitados_503=0 rps=138.03 p50_ms=21.84 p95_ms=187.30 p99_ms=288.69 max_ms=1229.83
+--- resumo com corte de 5s
+corte_s=5.0 amostras=5507 rps=137.91 p50_ms=20.74 p95_ms=190.03 p99_ms=290.59 max_ms=1229.83 media_ms=51.34 erros=0 200=5507
+fim 2026-12-08T01:31:36Z
+
+===== V4.5 io-workload nivel=alto via=externo taxa=150rps conexoes=18 size=1024 duracao=45s =====
+inicio 2026-12-08T01:31:46Z
+python3 gerador.py --url http://150.165.85.77:8602/work?size=1024 --rate 150 --workers 18 --duration 45 --out /tmp/v45-io-alto-externo.csv
+resumo url=http://150.165.85.77:8602/work?size=1024 rate=150.00 workers=18 duracao_s=45.0 requisicoes=5782 erros=0 rejeitados_503=0 rps=128.16 p50_ms=48.21 p95_ms=219.47 p99_ms=303.86 max_ms=1299.68
+--- resumo com corte de 5s
+corte_s=5.0 amostras=5161 rps=129.08 p50_ms=48.21 p95_ms=215.18 p99_ms=303.19 max_ms=1299.68 media_ms=79.84 erros=0 200=5161
+fim 2026-12-08T01:32:31Z
+
+===== estado final =====
+NAME          READY   UP-TO-DATE   AVAILABLE   AGE
+io-workload   2/2     2            2           14d
+io-workload-dcf58654f-9bsdd   337m   22Mi   
+io-workload-dcf58654f-pz46m   364m   22Mi   
+VIP 8600 200 0.008107s
+VIP 8601 200 0.005872s
+VIP 8602 200 0.006029s

@@ -1,0 +1,131 @@
+
+===== V4.1 ferramenta de carga =====
+inicio 2026-12-08T01:05:57Z
+Python 3.12.3
+gerador: /home/ubuntu/a52/scripts/gerador.py
+61e7fa006e45338d94bacad4225245aa6d34c14ac147e3a4480bb38e9096dc23  /home/ubuntu/a52/scripts/gerador.py
+usage: gerador.py [-h] --url URL --rate RATE --workers WORKERS --duration
+                  DURATION --out OUT
+
+options:
+  -h, --help           show this help message and exit
+  --url URL
+  --rate RATE          requisicoes por segundo no total
+  --workers WORKERS
+  --duration DURATION  segundos
+  --out OUT            arquivo CSV por requisicao
+--- chamada curta contra http://150.165.85.77:8600/health
+resumo url=http://150.165.85.77:8600/health rate=2.00 workers=2 duracao_s=5.0 requisicoes=10 erros=0 rejeitados_503=0 rps=2.00 p50_ms=5.56 p95_ms=16.85 p99_ms=16.92 max_ms=16.94
+--- chamada curta contra http://150.165.85.77:8601/health
+resumo url=http://150.165.85.77:8601/health rate=2.00 workers=2 duracao_s=5.0 requisicoes=10 erros=0 rejeitados_503=0 rps=2.00 p50_ms=6.87 p95_ms=19.48 p99_ms=21.67 max_ms=22.21
+--- chamada curta contra http://150.165.85.77:8602/health
+resumo url=http://150.165.85.77:8602/health rate=2.00 workers=2 duracao_s=5.0 requisicoes=10 erros=0 rejeitados_503=0 rps=2.00 p50_ms=5.37 p95_ms=12.01 p99_ms=12.75 max_ms=12.93
+
+===== V4.2 perfis definidos =====
+aplicacao        nivel  taxa_rps  conexoes work_size
+cpu-workload     medio         8         8        10
+cpu-workload     alto         40         8        10
+memory-workload  medio         8         8        32
+memory-workload  alto         40         8        32
+io-workload      medio        20         8      1024
+io-workload      alto        150        18      1024
+fases: aquecimento 180s, regime 360s, recuperacao 300s
+
+===== estado fixo antes da V4.3 =====
+No resources found
+No resources found
+estado 2026-12-08T01:06:24Z
+--- autoscaling
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+cpu-workload-bbcbd7f47-swcgh       1m    18Mi   
+cpu-workload-bbcbd7f47-wq9g9       1m    18Mi   
+io-workload-dcf58654f-9bsdd        1m    18Mi   
+io-workload-dcf58654f-pz46m        1m    18Mi   
+memory-workload-566c4b48bc-66ljc   1m    18Mi   
+memory-workload-566c4b48bc-9c28t   1m    18Mi   
+
+===== V4.3 cpu-workload nivel=medio taxa=8rps conexoes=8 size=10 duracao=60s =====
+inicio 2026-12-08T01:06:24Z
+python3 gerador.py --url http://127.0.0.1:8000/work?size=10 --rate 8 --workers 8 --duration 60 --out /tmp/v43-cpu-workload-medio.csv
+resumo url=http://127.0.0.1:8000/work?size=10 rate=8.00 workers=8 duracao_s=60.0 requisicoes=480 erros=0 rejeitados_503=0 rps=7.99 p50_ms=184.00 p95_ms=443.62 p99_ms=589.90 max_ms=683.44
+--- resumo com corte de 5s
+corte_s=5.0 amostras=438 rps=8.09 p50_ms=182.53 p95_ms=450.33 p99_ms=594.10 max_ms=683.44 media_ms=203.47 erros=0 200=438
+--- top dos pods ao fim da janela
+cpu-workload-bbcbd7f47-swcgh   142m   22Mi   
+cpu-workload-bbcbd7f47-wq9g9   190m   23Mi   
+fim 2026-12-08T01:07:24Z
+
+===== V4.3 cpu-workload nivel=alto taxa=40rps conexoes=8 size=10 duracao=60s =====
+inicio 2026-12-08T01:07:39Z
+python3 gerador.py --url http://127.0.0.1:8000/work?size=10 --rate 40 --workers 8 --duration 60 --out /tmp/v43-cpu-workload-alto.csv
+resumo url=http://127.0.0.1:8000/work?size=10 rate=40.00 workers=8 duracao_s=60.0 requisicoes=1541 erros=0 rejeitados_503=0 rps=25.57 p50_ms=223.61 p95_ms=600.50 p99_ms=774.63 max_ms=918.46
+--- resumo com corte de 5s
+corte_s=5.0 amostras=1406 rps=25.76 p50_ms=222.75 p95_ms=599.09 p99_ms=728.93 max_ms=918.46 media_ms=268.13 erros=0 200=1406
+--- top dos pods ao fim da janela
+cpu-workload-bbcbd7f47-swcgh   421m   23Mi   
+cpu-workload-bbcbd7f47-wq9g9   411m   23Mi   
+fim 2026-12-08T01:08:40Z
+
+===== V4.3 memory-workload nivel=medio taxa=8rps conexoes=8 size=32 duracao=60s =====
+inicio 2026-12-08T01:08:55Z
+python3 gerador.py --url http://127.0.0.1:8001/work?size=32 --rate 8 --workers 8 --duration 60 --out /tmp/v43-memory-workload-medio.csv
+resumo url=http://127.0.0.1:8001/work?size=32 rate=8.00 workers=8 duracao_s=60.0 requisicoes=480 erros=0 rejeitados_503=0 rps=7.99 p50_ms=174.20 p95_ms=302.96 p99_ms=339.91 max_ms=405.30
+--- resumo com corte de 5s
+corte_s=5.0 amostras=440 rps=8.12 p50_ms=175.75 p95_ms=304.95 p99_ms=339.96 max_ms=405.30 media_ms=179.38 erros=0 200=440
+--- top dos pods ao fim da janela
+memory-workload-566c4b48bc-66ljc   33m   20Mi   
+memory-workload-566c4b48bc-9c28t   1m    18Mi   
+fim 2026-12-08T01:09:56Z
+
+===== V4.3 memory-workload nivel=alto taxa=40rps conexoes=8 size=32 duracao=60s =====
+inicio 2026-12-08T01:10:11Z
+python3 gerador.py --url http://127.0.0.1:8001/work?size=32 --rate 40 --workers 8 --duration 60 --out /tmp/v43-memory-workload-alto.csv
+resumo url=http://127.0.0.1:8001/work?size=32 rate=40.00 workers=8 duracao_s=60.0 requisicoes=2056 erros=1 rejeitados_503=1 rps=34.19 p50_ms=160.64 p95_ms=378.56 p99_ms=441.60 max_ms=1224.77
+--- resumo com corte de 5s
+corte_s=5.0 amostras=1893 rps=34.46 p50_ms=159.40 p95_ms=370.70 p99_ms=439.29 max_ms=1224.77 media_ms=178.21 erros=1 200=1892 503=1
+--- top dos pods ao fim da janela
+memory-workload-566c4b48bc-66ljc   201m   18Mi   
+memory-workload-566c4b48bc-9c28t   180m   18Mi   
+fim 2026-12-08T01:11:11Z
+
+===== V4.3 io-workload nivel=medio taxa=20rps conexoes=8 size=1024 duracao=60s =====
+inicio 2026-12-08T01:11:26Z
+python3 gerador.py --url http://127.0.0.1:8002/work?size=1024 --rate 20 --workers 8 --duration 60 --out /tmp/v43-io-workload-medio.csv
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=20.00 workers=8 duracao_s=60.0 requisicoes=1200 erros=0 rejeitados_503=0 rps=19.98 p50_ms=19.74 p95_ms=39.58 p99_ms=87.66 max_ms=101.81
+--- resumo com corte de 5s
+corte_s=5.0 amostras=1096 rps=20.11 p50_ms=19.31 p95_ms=40.14 p99_ms=86.42 max_ms=101.81 media_ms=22.01 erros=0 200=1096
+--- top dos pods ao fim da janela
+io-workload-dcf58654f-9bsdd   42m   19Mi   
+io-workload-dcf58654f-pz46m   44m   19Mi   
+fim 2026-12-08T01:12:27Z
+
+===== V4.3 io-workload nivel=alto taxa=150rps conexoes=18 size=1024 duracao=60s =====
+inicio 2026-12-08T01:12:42Z
+python3 gerador.py --url http://127.0.0.1:8002/work?size=1024 --rate 150 --workers 18 --duration 60 --out /tmp/v43-io-workload-alto.csv
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=150.00 workers=18 duracao_s=60.0 requisicoes=8828 erros=0 rejeitados_503=0 rps=146.84 p50_ms=14.24 p95_ms=74.21 p99_ms=159.48 max_ms=1103.63
+--- resumo com corte de 5s
+corte_s=5.0 amostras=8162 rps=148.49 p50_ms=13.94 p95_ms=60.77 p99_ms=130.87 max_ms=1099.04 media_ms=21.32 erros=0 200=8162
+--- top dos pods ao fim da janela
+io-workload-dcf58654f-9bsdd   204m   21Mi   
+io-workload-dcf58654f-pz46m   153m   21Mi   
+fim 2026-12-08T01:13:42Z
+
+===== estado final =====
+estado 2026-12-08T01:13:57Z
+--- autoscaling
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+cpu-workload-bbcbd7f47-swcgh       1m     23Mi   
+cpu-workload-bbcbd7f47-wq9g9       1m     23Mi   
+io-workload-dcf58654f-9bsdd        204m   21Mi   
+io-workload-dcf58654f-pz46m        153m   21Mi   
+memory-workload-566c4b48bc-66ljc   1m     18Mi   
+memory-workload-566c4b48bc-9c28t   1m     18Mi   
+VIP 8600 200 0.009495s
+VIP 8601 200 0.004634s
+VIP 8602 200 0.007053s

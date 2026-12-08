@@ -1,0 +1,19 @@
+{
+  "run_id": "20261208T1223-memory-vpab-alto-r2",
+  "config": "vpab",
+  "app": "memory-workload",
+  "level": "alto",
+  "repetition": "r2",
+  "rate_rps": 40,
+  "workers": 8,
+  "work_size": 32,
+  "phase_seconds": {
+    "warmup": 180,
+    "steady": 360,
+    "recovery": 300
+  },
+  "start_utc": "20261208T1223",
+  "url": "http://127.0.0.1:8001/work?size=32",
+  "image": "danielandersonss/poi-memory:1.1.0 ",
+  "namespace": "workloads"
+}

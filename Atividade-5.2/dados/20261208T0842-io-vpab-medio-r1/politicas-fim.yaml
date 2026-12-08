@@ -1,0 +1,58 @@
+apiVersion: v1
+items:
+- apiVersion: autoscaling.k8s.io/v1
+  kind: VerticalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling.k8s.io/v1","kind":"VerticalPodAutoscaler","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"io-workload","app.kubernetes.io/part-of":"workload-platform"},"name":"io-workload-vpa-b","namespace":"workloads"},"spec":{"resourcePolicy":{"containerPolicies":[{"containerName":"*","controlledValues":"RequestsOnly","maxAllowed":{"cpu":"500m","memory":"512Mi"},"minAllowed":{"cpu":"50m","memory":"32Mi"}}]},"targetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"io-workload"},"updatePolicy":{"updateMode":"Off"}}}
+    creationTimestamp: "2026-12-08T08:42:27Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: io-workload
+      app.kubernetes.io/part-of: workload-platform
+    name: io-workload-vpa-b
+    namespace: workloads
+    resourceVersion: "1159742"
+    uid: eb7ee674-e9e1-489d-82fe-5ebd2c1e718a
+  spec:
+    resourcePolicy:
+      containerPolicies:
+      - containerName: '*'
+        controlledValues: RequestsOnly
+        maxAllowed:
+          cpu: 500m
+          memory: 512Mi
+        minAllowed:
+          cpu: 50m
+          memory: 32Mi
+    targetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: io-workload
+    updatePolicy:
+      updateMode: "Off"
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-08T08:43:04Z"
+      status: "True"
+      type: RecommendationProvided
+    observedGeneration: 1
+    recommendation:
+      containerRecommendations:
+      - containerName: app
+        lowerBound:
+          cpu: 50m
+          memory: 250Mi
+        target:
+          cpu: 78m
+          memory: 250Mi
+        uncappedTarget:
+          cpu: 78m
+          memory: 250Mi
+        upperBound:
+          cpu: 391m
+          memory: 250Mi
+kind: List
+metadata:
+  resourceVersion: ""

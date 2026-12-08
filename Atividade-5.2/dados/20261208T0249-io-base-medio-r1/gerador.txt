@@ -1,0 +1,1 @@
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=20.00 workers=8 duracao_s=540.0 requisicoes=10800 erros=0 rejeitados_503=0 rps=19.99 p50_ms=13.11 p95_ms=23.36 p99_ms=33.16 max_ms=345.11

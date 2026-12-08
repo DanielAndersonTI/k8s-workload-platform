@@ -7,6 +7,12 @@ Compose environment keeps its listeners on 8100 to 8102 and 2222; coexistence
 was verified on 23 November 2026 (evidence T8.1). The A4 environment does not
 need to stay up for this platform and was not used after that check.
 
+The repository also holds the Activity 5.2 experiment, which compares horizontal
+and vertical autoscaling on the same three services. The experiment keeps five
+configurations, one without autoscaling and two policies for each mechanism, and
+runs them against medium and high demand. The raw runs, the consolidated table,
+the figures and the task records live under `Atividade-5.2/`.
+
 The services expose the same contract: `GET /health`, `GET /work?size=N`, and
 `GET /metrics`. The first is used by Kubernetes probes and by the load balancer
 health monitor, the second generates the workload, and the third returns process
@@ -84,6 +90,12 @@ docs/evidencias/        Evidence policy and sanitized command output
 docs/execucao-atividade5/         Execution log, one record per task
 docs/relatorio-final.md           Final deployment report and its PDF
 docs/tools/md2pdf.py              Markdown to PDF converter for the report
+Atividade-5.2/manifests/hpa/      Six HPA policies, two per service
+Atividade-5.2/manifests/vpa/      VPA installation files and six policies
+Atividade-5.2/scripts/            Load generator, matrix runner, consolidation and figures
+Atividade-5.2/dados/              Raw runs, consolidated table and column dictionary
+Atividade-5.2/figuras/            Figures used in the report
+Atividade-5.2/docs/               Task records and sanitized evidence
 ```
 
 ## Prerequisites
@@ -169,6 +181,46 @@ From outside the VM, the same checks use the load balancer address on ports
 8600, 8601, and 8602. Ports 8100 to 8102 belong to the previous environment;
 they document coexistence but are not part of this platform's validation.
 
+## Autoscaling experiment (5.2)
+
+The experiment compares five configurations on the three workloads: a fixed
+baseline, two HPA policies and two VPA policies. Each configuration runs against
+medium and high demand, and the high-demand cells are repeated. One mechanism is
+active per window, because HPA and VPA must not compete for the same target.
+
+A window has three phases: three minutes of warm-up, six minutes of steady load
+and five minutes of recovery. The matrix has 45 windows of 14 minutes and runs
+unattended on the cluster VM. The runner restores two replicas and removes HPA
+and VPA objects between windows.
+
+```bash
+cd Atividade-5.2
+nohup bash scripts/50-executar-matriz.sh > matriz-v5.log 2>&1 &
+```
+
+After the matrix, consolidation runs on the cluster VM:
+
+```bash
+python3 scripts/60-consolidar.py --dir dados
+```
+
+The figures run on the analysis machine, after the data is copied, because the
+VM does not carry a plotting library:
+
+```bash
+python3 scripts/70-graficos.py --dir dados --saida figuras
+```
+
+`dados/consolidado.csv` has one row per run, and `dados/consolidado-dicionario.md`
+defines every column and its scope. The consolidation also writes an integrity
+report that lists missing, duplicated and incomplete windows. The figures script
+requires Python 3.12 and matplotlib, installed with
+`pip install -r requirements.txt`; the other scripts use the standard library.
+
+The experiment design, the twelve policies, the results and the validity threats
+are in the Activity 5.2 report under `Atividade-5.2/docs/atividade-5.2/`. The
+report also lists the commands, the evidence and the limitations of each section.
+
 ## Documentation
 
 - [Service behavior and design context](docs/background.md)
@@ -177,3 +229,5 @@ they document coexistence but are not part of this platform's validation.
 - [Form answers](docs/formulario.md)
 - [Presentation plan](docs/apresentacao.md) and its [PDF](docs/apresentacao.pdf)
 - [Demonstration script](docs/roteiro-demonstracao.md)
+- [Activity 5.2 experiment records](Atividade-5.2/docs/atividade-5.2/)
+- [Activity 5.2 evidence](Atividade-5.2/docs/evidencias-5.2/)

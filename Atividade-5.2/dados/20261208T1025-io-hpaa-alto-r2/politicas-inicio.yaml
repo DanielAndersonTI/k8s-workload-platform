@@ -1,0 +1,53 @@
+apiVersion: v1
+items:
+- apiVersion: autoscaling/v2
+  kind: HorizontalPodAutoscaler
+  metadata:
+    annotations:
+      kubectl.kubernetes.io/last-applied-configuration: |
+        {"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"annotations":{},"labels":{"app.kubernetes.io/name":"io-workload","app.kubernetes.io/part-of":"workload-platform"},"name":"io-workload-hpa-a","namespace":"workloads"},"spec":{"maxReplicas":6,"metrics":[{"resource":{"name":"cpu","target":{"averageUtilization":60,"type":"Utilization"}},"type":"Resource"}],"minReplicas":2,"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"io-workload"}}}
+    creationTimestamp: "2026-12-08T10:25:29Z"
+    generation: 1
+    labels:
+      app.kubernetes.io/name: io-workload
+      app.kubernetes.io/part-of: workload-platform
+    name: io-workload-hpa-a
+    namespace: workloads
+    resourceVersion: "1165964"
+    uid: faab5953-a962-4de6-9c09-2ee2be878496
+  spec:
+    maxReplicas: 6
+    metrics:
+    - resource:
+        name: cpu
+        target:
+          averageUtilization: 60
+          type: Utilization
+      type: Resource
+    minReplicas: 2
+    scaleTargetRef:
+      apiVersion: apps/v1
+      kind: Deployment
+      name: io-workload
+  status:
+    conditions:
+    - lastTransitionTime: "2026-12-08T10:25:30Z"
+      message: the HPA controller was able to get the target's current scale
+      reason: SucceededGetScale
+      status: "True"
+      type: AbleToScale
+    - lastTransitionTime: "2026-12-08T10:25:30Z"
+      message: 'the HPA was unable to compute the replica count: failed to get cpu
+        utilization: unable to get metrics for resource cpu: no metrics returned from
+        resource metrics API'
+      reason: FailedGetResourceMetric
+      status: "False"
+      type: ScalingActive
+    currentMetrics:
+    - type: ""
+    currentReplicas: 2
+    desiredReplicas: 0
+    observedGeneration: 1
+kind: List
+metadata:
+  resourceVersion: ""

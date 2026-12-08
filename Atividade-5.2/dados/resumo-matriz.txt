@@ -1,0 +1,59 @@
+Resumo da matriz V5
+janelas=45 completas=45 em_andamento=0
+primeiro_inicio=2026-12-08T01:50:12Z ultimo_fim=2026-12-08T12:52:32Z
+duracao_total_h=11.04 soma_das_janelas_h=10.63
+duracao_janela_s min=849 media=850 max=851
+intervalo_entre_janelas_s min=32 media=34 max=45
+por_config base=9 hpaa=9 hpab=9 vpaa=9 vpab=9
+por_app cpu-workload=15 memory-workload=15 io-workload=15
+por_nivel medio=15 alto=30
+por_rep r1=30 r2=15
+rc_nao_zero=0
+tamanho_dados_mb=40.2
+
+run_id                             conf  app              nivel rep inicio_utc           fim_utc               dur_s   rc
+20261208T0150-cpu-base-medio-r1    base  cpu-workload     medio r1  2026-12-08T01:50:12Z 2026-12-08T02:04:22Z    850    0
+20261208T0204-cpu-base-alto-r1     base  cpu-workload     alto  r1  2026-12-08T02:04:54Z 2026-12-08T02:19:04Z    850    0
+20261208T0219-memory-base-medio-r1 base  memory-workload  medio r1  2026-12-08T02:19:36Z 2026-12-08T02:33:46Z    850    0
+20261208T0234-memory-base-alto-r1  base  memory-workload  alto  r1  2026-12-08T02:34:18Z 2026-12-08T02:48:28Z    850    0
+20261208T0249-io-base-medio-r1     base  io-workload      medio r1  2026-12-08T02:49:03Z 2026-12-08T03:03:14Z    851    0
+20261208T0303-io-base-alto-r1      base  io-workload      alto  r1  2026-12-08T03:03:49Z 2026-12-08T03:17:59Z    850    0
+20261208T0318-cpu-hpaa-medio-r1    hpaa  cpu-workload     medio r1  2026-12-08T03:18:31Z 2026-12-08T03:32:41Z    850    0
+20261208T0333-cpu-hpaa-alto-r1     hpaa  cpu-workload     alto  r1  2026-12-08T03:33:13Z 2026-12-08T03:47:23Z    850    0
+20261208T0347-memory-hpaa-medio-r1 hpaa  memory-workload  medio r1  2026-12-08T03:47:55Z 2026-12-08T04:02:06Z    851    0
+20261208T0402-memory-hpaa-alto-r1  hpaa  memory-workload  alto  r1  2026-12-08T04:02:38Z 2026-12-08T04:16:48Z    850    0
+20261208T0417-io-hpaa-medio-r1     hpaa  io-workload      medio r1  2026-12-08T04:17:24Z 2026-12-08T04:31:34Z    850    0
+20261208T0432-io-hpaa-alto-r1      hpaa  io-workload      alto  r1  2026-12-08T04:32:10Z 2026-12-08T04:46:20Z    850    0
+20261208T0447-cpu-hpab-medio-r1    hpab  cpu-workload     medio r1  2026-12-08T04:47:05Z 2026-12-08T05:01:15Z    850    0
+20261208T0501-cpu-hpab-alto-r1     hpab  cpu-workload     alto  r1  2026-12-08T05:01:47Z 2026-12-08T05:15:57Z    850    0
+20261208T0516-memory-hpab-medio-r1 hpab  memory-workload  medio r1  2026-12-08T05:16:29Z 2026-12-08T05:30:40Z    851    0
+20261208T0531-memory-hpab-alto-r1  hpab  memory-workload  alto  r1  2026-12-08T05:31:12Z 2026-12-08T05:45:21Z    849    0
+20261208T0545-io-hpab-medio-r1     hpab  io-workload      medio r1  2026-12-08T05:45:57Z 2026-12-08T06:00:07Z    850    0
+20261208T0600-io-hpab-alto-r1      hpab  io-workload      alto  r1  2026-12-08T06:00:43Z 2026-12-08T06:14:53Z    850    0
+20261208T0615-cpu-vpaa-medio-r1    vpaa  cpu-workload     medio r1  2026-12-08T06:15:26Z 2026-12-08T06:29:36Z    850    0
+20261208T0630-cpu-vpaa-alto-r1     vpaa  cpu-workload     alto  r1  2026-12-08T06:30:09Z 2026-12-08T06:44:19Z    850    0
+20261208T0644-memory-vpaa-medio-r1 vpaa  memory-workload  medio r1  2026-12-08T06:44:52Z 2026-12-08T06:59:02Z    850    0
+20261208T0659-memory-vpaa-alto-r1  vpaa  memory-workload  alto  r1  2026-12-08T06:59:34Z 2026-12-08T07:13:44Z    850    0
+20261208T0714-io-vpaa-medio-r1     vpaa  io-workload      medio r1  2026-12-08T07:14:19Z 2026-12-08T07:28:30Z    851    0
+20261208T0729-io-vpaa-alto-r1      vpaa  io-workload      alto  r1  2026-12-08T07:29:05Z 2026-12-08T07:43:16Z    851    0
+20261208T0743-cpu-vpab-medio-r1    vpab  cpu-workload     medio r1  2026-12-08T07:43:48Z 2026-12-08T07:57:59Z    851    0
+20261208T0758-cpu-vpab-alto-r1     vpab  cpu-workload     alto  r1  2026-12-08T07:58:32Z 2026-12-08T08:12:42Z    850    0
+20261208T0813-memory-vpab-medio-r1 vpab  memory-workload  medio r1  2026-12-08T08:13:15Z 2026-12-08T08:27:25Z    850    0
+20261208T0827-memory-vpab-alto-r1  vpab  memory-workload  alto  r1  2026-12-08T08:27:57Z 2026-12-08T08:42:06Z    849    0
+20261208T0842-io-vpab-medio-r1     vpab  io-workload      medio r1  2026-12-08T08:42:42Z 2026-12-08T08:56:52Z    850    0
+20261208T0857-io-vpab-alto-r1      vpab  io-workload      alto  r1  2026-12-08T08:57:28Z 2026-12-08T09:11:38Z    850    0
+20261208T0912-cpu-base-alto-r2     base  cpu-workload     alto  r2  2026-12-08T09:12:10Z 2026-12-08T09:26:20Z    850    0
+20261208T0926-memory-base-alto-r2  base  memory-workload  alto  r2  2026-12-08T09:26:52Z 2026-12-08T09:41:02Z    850    0
+20261208T0941-io-base-alto-r2      base  io-workload      alto  r2  2026-12-08T09:41:37Z 2026-12-08T09:55:47Z    850    0
+20261208T0956-cpu-hpaa-alto-r2     hpaa  cpu-workload     alto  r2  2026-12-08T09:56:19Z 2026-12-08T10:10:29Z    850    0
+20261208T1011-memory-hpaa-alto-r2  hpaa  memory-workload  alto  r2  2026-12-08T10:11:02Z 2026-12-08T10:25:11Z    849    0
+20261208T1025-io-hpaa-alto-r2      hpaa  io-workload      alto  r2  2026-12-08T10:25:45Z 2026-12-08T10:39:55Z    850    0
+20261208T1040-cpu-hpab-alto-r2     hpab  cpu-workload     alto  r2  2026-12-08T10:40:39Z 2026-12-08T10:54:49Z    850    0
+20261208T1055-memory-hpab-alto-r2  hpab  memory-workload  alto  r2  2026-12-08T10:55:22Z 2026-12-08T11:09:32Z    850    0
+20261208T1110-io-hpab-alto-r2      hpab  io-workload      alto  r2  2026-12-08T11:10:07Z 2026-12-08T11:24:17Z    850    0
+20261208T1124-cpu-vpaa-alto-r2     vpaa  cpu-workload     alto  r2  2026-12-08T11:24:50Z 2026-12-08T11:38:59Z    849    0
+20261208T1139-memory-vpaa-alto-r2  vpaa  memory-workload  alto  r2  2026-12-08T11:39:31Z 2026-12-08T11:53:41Z    850    0
+20261208T1154-io-vpaa-alto-r2      vpaa  io-workload      alto  r2  2026-12-08T11:54:15Z 2026-12-08T12:08:25Z    850    0
+20261208T1208-cpu-vpab-alto-r2     vpab  cpu-workload     alto  r2  2026-12-08T12:08:57Z 2026-12-08T12:23:07Z    850    0
+20261208T1223-memory-vpab-alto-r2  vpab  memory-workload  alto  r2  2026-12-08T12:23:39Z 2026-12-08T12:37:49Z    850    0
+20261208T1238-io-vpab-alto-r2      vpab  io-workload      alto  r2  2026-12-08T12:38:22Z 2026-12-08T12:52:32Z    850    0

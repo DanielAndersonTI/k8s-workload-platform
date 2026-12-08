@@ -1,0 +1,123 @@
+
+===== estado fixo antes da serie =====
+No resources found
+No resources found
+estado 2026-12-08T01:15:08Z
+--- autoscaling
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+
+===== V4.4 cpu-workload nivel=medio via=direto taxa=8rps conexoes=8 size=10 duracao=45s =====
+inicio 2026-12-08T01:15:08Z
+python3 gerador.py --url http://127.0.0.1:8000/work?size=10 --rate 8 --workers 8 --duration 45 --out /tmp/v44-cpu-workload-medio-direto.csv
+resumo url=http://127.0.0.1:8000/work?size=10 rate=8.00 workers=8 duracao_s=45.0 requisicoes=360 erros=0 rejeitados_503=0 rps=7.99 p50_ms=213.76 p95_ms=438.92 p99_ms=515.14 max_ms=593.97
+--- resumo com corte de 5s
+corte_s=5.0 amostras=318 rps=8.12 p50_ms=216.10 p95_ms=439.16 p99_ms=516.73 max_ms=593.97 media_ms=242.87 erros=0 200=318
+fim 2026-12-08T01:15:53Z
+
+===== V4.4 cpu-workload nivel=medio via=externo taxa=8rps conexoes=8 size=10 duracao=45s =====
+inicio 2026-12-08T01:16:04Z
+python3 gerador.py --url http://150.165.85.77:8600/work?size=10 --rate 8 --workers 8 --duration 45 --out /tmp/v44-cpu-workload-medio-externo.csv
+resumo url=http://150.165.85.77:8600/work?size=10 rate=8.00 workers=8 duracao_s=45.0 requisicoes=360 erros=0 rejeitados_503=0 rps=7.99 p50_ms=231.31 p95_ms=442.53 p99_ms=558.68 max_ms=643.49
+--- resumo com corte de 5s
+corte_s=5.0 amostras=316 rps=8.07 p50_ms=230.15 p95_ms=433.10 p99_ms=561.81 max_ms=643.49 media_ms=240.32 erros=0 200=316
+fim 2026-12-08T01:16:49Z
+
+===== V4.4 cpu-workload nivel=alto via=externo taxa=40rps conexoes=8 size=10 duracao=45s =====
+inicio 2026-12-08T01:17:14Z
+python3 gerador.py --url http://150.165.85.77:8600/work?size=10 --rate 40 --workers 8 --duration 45 --out /tmp/v44-cpu-workload-alto-externo.csv
+resumo url=http://150.165.85.77:8600/work?size=10 rate=40.00 workers=8 duracao_s=45.0 requisicoes=1168 erros=0 rejeitados_503=0 rps=25.83 p50_ms=220.50 p95_ms=620.49 p99_ms=789.48 max_ms=975.41
+--- resumo com corte de 5s
+corte_s=5.0 amostras=1020 rps=25.49 p50_ms=223.03 p95_ms=642.10 p99_ms=795.26 max_ms=975.41 media_ms=271.56 erros=0 200=1020
+fim 2026-12-08T01:17:59Z
+
+===== V4.4 cpu-workload nivel=alto via=direto taxa=40rps conexoes=8 size=10 duracao=45s =====
+inicio 2026-12-08T01:18:09Z
+python3 gerador.py --url http://127.0.0.1:8000/work?size=10 --rate 40 --workers 8 --duration 45 --out /tmp/v44-cpu-workload-alto-direto.csv
+resumo url=http://127.0.0.1:8000/work?size=10 rate=40.00 workers=8 duracao_s=45.0 requisicoes=1160 erros=0 rejeitados_503=0 rps=25.69 p50_ms=229.62 p95_ms=605.46 p99_ms=706.84 max_ms=895.85
+--- resumo com corte de 5s
+corte_s=5.0 amostras=999 rps=24.99 p50_ms=238.92 p95_ms=609.97 p99_ms=708.50 max_ms=895.85 media_ms=274.63 erros=0 200=999
+fim 2026-12-08T01:18:55Z
+
+===== V4.4 memory-workload nivel=medio via=direto taxa=8rps conexoes=8 size=32 duracao=45s =====
+inicio 2026-12-08T01:19:20Z
+python3 gerador.py --url http://127.0.0.1:8001/work?size=32 --rate 8 --workers 8 --duration 45 --out /tmp/v44-memory-workload-medio-direto.csv
+resumo url=http://127.0.0.1:8001/work?size=32 rate=8.00 workers=8 duracao_s=45.0 requisicoes=360 erros=0 rejeitados_503=0 rps=7.96 p50_ms=165.92 p95_ms=332.37 p99_ms=383.74 max_ms=1216.77
+--- resumo com corte de 5s
+corte_s=5.0 amostras=316 rps=8.03 p50_ms=163.83 p95_ms=311.60 p99_ms=374.50 max_ms=418.12 media_ms=168.56 erros=0 200=316
+fim 2026-12-08T01:20:05Z
+
+===== V4.4 memory-workload nivel=medio via=externo taxa=8rps conexoes=8 size=32 duracao=45s =====
+inicio 2026-12-08T01:20:15Z
+python3 gerador.py --url http://150.165.85.77:8601/work?size=32 --rate 8 --workers 8 --duration 45 --out /tmp/v44-memory-workload-medio-externo.csv
+resumo url=http://150.165.85.77:8601/work?size=32 rate=8.00 workers=8 duracao_s=45.0 requisicoes=360 erros=0 rejeitados_503=0 rps=8.00 p50_ms=178.35 p95_ms=292.32 p99_ms=336.73 max_ms=350.34
+--- resumo com corte de 5s
+corte_s=5.0 amostras=318 rps=8.13 p50_ms=179.59 p95_ms=294.94 p99_ms=339.09 max_ms=350.34 media_ms=185.00 erros=0 200=318
+fim 2026-12-08T01:21:00Z
+
+===== V4.4 memory-workload nivel=alto via=externo taxa=40rps conexoes=8 size=32 duracao=45s =====
+inicio 2026-12-08T01:21:25Z
+python3 gerador.py --url http://150.165.85.77:8601/work?size=32 --rate 40 --workers 8 --duration 45 --out /tmp/v44-memory-workload-alto-externo.csv
+resumo url=http://150.165.85.77:8601/work?size=32 rate=40.00 workers=8 duracao_s=45.0 requisicoes=1549 erros=0 rejeitados_503=0 rps=34.28 p50_ms=169.40 p95_ms=351.10 p99_ms=410.55 max_ms=1162.98
+--- resumo com corte de 5s
+corte_s=5.0 amostras=1380 rps=34.75 p50_ms=164.66 p95_ms=343.96 p99_ms=406.62 max_ms=1162.98 media_ms=178.29 erros=0 200=1380
+fim 2026-12-08T01:22:11Z
+
+===== V4.4 memory-workload nivel=alto via=direto taxa=40rps conexoes=8 size=32 duracao=45s =====
+inicio 2026-12-08T01:22:21Z
+python3 gerador.py --url http://127.0.0.1:8001/work?size=32 --rate 40 --workers 8 --duration 45 --out /tmp/v44-memory-workload-alto-direto.csv
+resumo url=http://127.0.0.1:8001/work?size=32 rate=40.00 workers=8 duracao_s=45.0 requisicoes=1518 erros=1 rejeitados_503=1 rps=33.61 p50_ms=167.67 p95_ms=382.72 p99_ms=487.44 max_ms=1281.26
+--- resumo com corte de 5s
+corte_s=5.0 amostras=1330 rps=33.39 p50_ms=173.34 p95_ms=388.87 p99_ms=497.51 max_ms=1281.27 media_ms=192.39 erros=1 200=1329 503=1
+fim 2026-12-08T01:23:06Z
+
+===== V4.4 io-workload nivel=medio via=direto taxa=20rps conexoes=8 size=1024 duracao=45s =====
+inicio 2026-12-08T01:23:31Z
+python3 gerador.py --url http://127.0.0.1:8002/work?size=1024 --rate 20 --workers 8 --duration 45 --out /tmp/v44-io-workload-medio-direto.csv
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=20.00 workers=8 duracao_s=45.0 requisicoes=904 erros=0 rejeitados_503=0 rps=19.97 p50_ms=15.49 p95_ms=25.96 p99_ms=33.69 max_ms=47.47
+--- resumo com corte de 5s
+corte_s=5.0 amostras=800 rps=20.15 p50_ms=15.05 p95_ms=24.55 p99_ms=28.82 max_ms=33.82 media_ms=15.91 erros=0 200=800
+fim 2026-12-08T01:24:17Z
+
+===== V4.4 io-workload nivel=medio via=externo taxa=20rps conexoes=8 size=1024 duracao=45s =====
+inicio 2026-12-08T01:24:27Z
+python3 gerador.py --url http://150.165.85.77:8602/work?size=1024 --rate 20 --workers 8 --duration 45 --out /tmp/v44-io-workload-medio-externo.csv
+resumo url=http://150.165.85.77:8602/work?size=1024 rate=20.00 workers=8 duracao_s=45.0 requisicoes=904 erros=0 rejeitados_503=0 rps=19.98 p50_ms=23.41 p95_ms=34.77 p99_ms=45.05 max_ms=96.70
+--- resumo com corte de 5s
+corte_s=5.0 amostras=800 rps=20.15 p50_ms=23.14 p95_ms=34.14 p99_ms=43.22 max_ms=96.70 media_ms=23.66 erros=0 200=800
+fim 2026-12-08T01:25:12Z
+
+===== V4.4 io-workload nivel=alto via=externo taxa=150rps conexoes=18 size=1024 duracao=45s =====
+inicio 2026-12-08T01:25:37Z
+python3 gerador.py --url http://150.165.85.77:8602/work?size=1024 --rate 150 --workers 18 --duration 45 --out /tmp/v44-io-workload-alto-externo.csv
+resumo url=http://150.165.85.77:8602/work?size=1024 rate=150.00 workers=18 duracao_s=45.0 requisicoes=5749 erros=0 rejeitados_503=0 rps=127.44 p50_ms=47.45 p95_ms=232.99 p99_ms=349.30 max_ms=1296.00
+--- resumo com corte de 5s
+corte_s=5.0 amostras=5041 rps=126.13 p50_ms=49.56 p95_ms=242.30 p99_ms=352.90 max_ms=1296.00 media_ms=84.15 erros=0 200=5041
+fim 2026-12-08T01:26:23Z
+
+===== V4.4 io-workload nivel=alto via=direto taxa=150rps conexoes=18 size=1024 duracao=45s =====
+inicio 2026-12-08T01:26:33Z
+python3 gerador.py --url http://127.0.0.1:8002/work?size=1024 --rate 150 --workers 18 --duration 45 --out /tmp/v44-io-workload-alto-direto.csv
+resumo url=http://127.0.0.1:8002/work?size=1024 rate=150.00 workers=18 duracao_s=45.0 requisicoes=6083 erros=1 rejeitados_503=1 rps=134.81 p50_ms=22.27 p95_ms=206.76 p99_ms=296.52 max_ms=1265.38
+--- resumo com corte de 5s
+corte_s=5.0 amostras=5367 rps=134.16 p50_ms=22.77 p95_ms=209.85 p99_ms=302.07 max_ms=1265.38 media_ms=61.17 erros=1 200=5366 503=1
+fim 2026-12-08T01:27:18Z
+
+===== estado final =====
+estado 2026-12-08T01:27:43Z
+--- autoscaling
+--- deployments
+cpu-workload      2     2
+io-workload       2     2
+memory-workload   2     2
+cpu-workload-bbcbd7f47-swcgh       1m     23Mi   
+cpu-workload-bbcbd7f47-wq9g9       1m     23Mi   
+io-workload-dcf58654f-9bsdd        341m   21Mi   
+io-workload-dcf58654f-pz46m        336m   21Mi   
+memory-workload-566c4b48bc-66ljc   1m     18Mi   
+memory-workload-566c4b48bc-9c28t   1m     18Mi   
+VIP 8600 200 0.007902s
+VIP 8601 200 0.004636s
+VIP 8602 200 0.004675s
