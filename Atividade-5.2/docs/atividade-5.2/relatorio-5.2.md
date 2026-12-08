@@ -4,8 +4,10 @@
 | --- | --- |
 | Disciplina | PO, UFCG, 2026.2 |
 | Alunos | Daniel Anderson de Souza Silva; Ranya Duran Greco |
+| Matrículas | 0126015852-52M; 0126015844-44M |
 | Grupo | 09, identificador `daniel-ranya` |
 | Atividade | 5.2, sobre o cluster da Atividade 5.1 |
+| Repositório | https://github.com/DanielAndersonTI/k8s-workload-platform |
 | Data | 8 de dezembro de 2026 |
 
 ## Introdução
@@ -113,7 +115,7 @@ O pico durante a carga alimenta o estimador, e não o valor ocioso. Por isso as 
 
 Os manifestos instalados foram copiados para `manifests/vpa/instalacao/`, e o script de instalação ficou em `scripts/10-instalar-vpa.sh`. O segredo existe apenas no cluster, e a evidência registra os nomes das quatro chaves. Nenhum objeto da Atividade 5.1 foi modificado.
 
-As políticas verticais usam `controlledValues: RequestsOnly`, de modo que os limites da 5.1 permanecem como estão. O `maxAllowed` de cada política é igual ao limite do contêiner, porque um request acima do limite seria recusado na criação do pod. O `minReplicas: 2` da política automática evita que uma evicção deixe a aplicação com uma única réplica.
+As políticas verticais usam `controlledValues: RequestsOnly`, e os limites da 5.1 permanecem como estão. O `maxAllowed` é igual ao limite na política B e fica abaixo dele na política A. Um request acima do limite seria recusado na criação do pod, e o `minReplicas: 2` da política automática evita que uma evicção deixe a aplicação com uma única réplica.
 
 A instalação teve três problemas. O pacote completo do repositório chegou truncado duas vezes, e a solução foi baixar arquivo por arquivo na tag. A sessão SSH caiu durante a janela de carga, e os processos sobreviveram porque rodavam no servidor; a partir daí, as tarefas longas passaram a ser iniciadas com `nohup`.
 
@@ -148,16 +150,16 @@ A escolha de CPU como métrica para as três aplicações é uma limitação, po
 
 As seis políticas de VPA diferem no modo de atualização e na amplitude da faixa. A política A aplica a recomendação, tem faixa restrita e exige ao menos duas réplicas. A política B apenas recomenda, com faixa ampla, e não reinicia pods.
 
-A tabela 5 resume as seis políticas verticais. As duas usam `controlledValues: RequestsOnly`, e o maior valor de `maxAllowed` é igual ao limite de cada contêiner. A faixa restrita da política A mantém a recomendação próxima do request atual.
+A tabela 5 resume as seis políticas verticais. As duas usam `controlledValues: RequestsOnly`, e o maior valor de `maxAllowed`, o da política B, é igual ao limite de cada contêiner. A faixa restrita da política A mantém a recomendação próxima do request atual.
 
 Tabela 5 – Políticas de VPA por aplicação
 
 | Aplicação | Política | Modo | Faixa de CPU | Faixa de memória |
 | --- | --- | --- | --- | --- |
 | `cpu-workload` | A | `Auto` | 250m a 900m | 128Mi a 500Mi |
-| `cpu-workload` | B | `Off` | 50m a 1 | 32Mi a 512Mi |
+| `cpu-workload` | B | `Off` | 50m a 1000m | 32Mi a 512Mi |
 | `memory-workload` | A | `Auto` | 250m a 900m | 512Mi a 1500Mi |
-| `memory-workload` | B | `Off` | 50m a 1 | 32Mi a 1536Mi |
+| `memory-workload` | B | `Off` | 50m a 1000m | 32Mi a 1536Mi |
 | `io-workload` | A | `Auto` | 100m a 450m | 128Mi a 500Mi |
 | `io-workload` | B | `Off` | 50m a 500m | 32Mi a 512Mi |
 
@@ -321,7 +323,7 @@ As respostas 503 são contadas como erro e separadas das demais. Nos perfis de m
 
 O experimento completou 45 janelas, que produziram 30 células e 836.068 requisições no regime. A tabela 16 reúne a carga alta e a tabela 17, a carga média. Cada célula de carga alta tem duas execuções, e cada célula de nível médio tem uma.
 
-As 45 pastas somam 405 arquivos brutos, e a integridade não encontrou execução ausente, duplicada ou incompleta. O regime reúne 836.068 requisições, com 2.880 no menor conjunto e 53.898 no maior; a mediana é 12.245. Os percentis ficaram ordenados em 45 de 45 janelas.
+As 45 pastas somam 405 arquivos brutos, e a integridade não encontrou execução ausente, duplicada ou incompleta. O regime reúne 836.068 requisições, com 2.880 no menor conjunto e 53.898 no maior; a mediana é 12.245. Os percentis ficaram ordenados em 45 de 45 janelas. A tabela 13 registra a cobertura da matriz e a tabela 14, a integridade da consolidação.
 
 Tabela 13 – Cobertura da matriz
 
@@ -350,7 +352,7 @@ Tabela 14 – Integridade da consolidação
 | Incompletas | 0 |
 | Gerador com rc diferente de zero | 0 |
 
-Só as 15 células de carga alta têm duas janelas, e a amplitude é a diferença entre r1 e r2 dividida pela média da célula. A vazão e as réplicas são estáveis entre repetições. A exceção é a VPA-A com I/O alto, onde o p95 quase quintuplica de r1 para r2, e o caso entra como variabilidade, não como efeito.
+Só as células de carga alta têm duas janelas; a amplitude é a diferença entre r1 e r2 sobre a média. A vazão e as réplicas são estáveis entre repetições, e a tabela 15 registra a dispersão. A exceção é a VPA-A no I/O alto, onde o p95 quase quintuplica de r1 para r2, e o caso entra como variabilidade.
 
 Tabela 15 – Dispersão entre repetições da carga alta
 
@@ -386,9 +388,13 @@ A carga alta separa as configurações em dois grupos. O HPA reduz o p95 em 67,6
 
 A vazão acompanha a latência. O HPA chega a 39,4, 39,7 e 149,7 req/s, perto da oferta de 40, 40 e 150 req/s. O ganho sobre a BASE é de 43,0%, 14,9% e 4,6%. As verticais ficam entre -1,1% e +0,2%.
 
-As réplicas explicam a diferença, e a figura 1 mostra a evolução na carga alta. O HPA sobe de duas para quatro no CPU e na memória e para seis no I/O. A média de 5,7 réplicas do HPA-B de I/O reflete a descida antes do fim da janela, e as verticais mantêm duas réplicas em todas as células.
+O p99 acompanha o p95. Na carga alta, cai de 694,7 para 288,2 e 289,1 ms no CPU e de 438,5 para 241,2 e 240,2 ms na memória. No I/O, cai de 231,4 para 22,6 e 26,4 ms. As verticais ficam entre 694,6 e 695,2 ms, entre 438,4 e 448,0 ms e entre 211,3 e 229,0 ms.
+
+As réplicas explicam a diferença, e a figura 1 mostra a evolução na carga alta. O HPA sobe para quatro réplicas no CPU e na memória e para seis no I/O, o máximo do regime. A média de 5,7 do HPA-B de I/O vem da subida gradual, com passo de 30 s; as verticais mantêm duas réplicas.
 
 ![Figura 1 – Réplicas prontas ao longo da janela de carga alta, por configuração e aplicação (r1, n=1)](../../figuras/fig-1-replicas.png)
+
+*Figura 1 – Réplicas prontas ao longo da janela de carga alta, por configuração e aplicação (r1, n=1).*
 
 Fonte: `dados/consolidado.csv` e `replicas.csv` da V5.
 
@@ -396,9 +402,11 @@ Os erros se concentram na memória. Das 43 respostas 503, 40 ocorrem na memória
 
 ![Figura 2 – Latência p95 e vazão por configuração e nível de carga (alto com n=2, médio com n=1)](../../figuras/fig-2-desempenho.png)
 
+*Figura 2 – Latência p95 e vazão por configuração e nível de carga (alto com n=2, médio com n=1).*
+
 Fonte: `dados/consolidado.csv` e `dados/analise.csv` da V6 e da V7.
 
-A tabela 17 registra o nível médio. A oferta de 8 req/s no CPU e na memória e de 20 req/s no I/O foi alcançada em todas as configurações. Na carga média, só o CPU separa as configurações.
+A figura 2 compara o p95 e a vazão das duas cargas, e a tabela 17 registra o nível médio. A oferta de 8 req/s no CPU e na memória e de 20 req/s no I/O foi alcançada em todas as configurações. Na carga média, só o CPU separa as configurações.
 
 Tabela 17 – Resultados da carga média, por aplicação e configuração (n=1)
 
@@ -426,21 +434,23 @@ O uso de CPU supera a reserva em todas as células de carga alta, com razão ent
 
 ![Figura 3 – CPU e memória usadas e reservadas na carga alta, por aplicação e configuração (n=2)](../../figuras/fig-3-recursos.png)
 
+*Figura 3 – CPU e memória usadas e reservadas na carga alta, por aplicação e configuração (n=2).*
+
 Fonte: `dados/consolidado.csv` e `dados/analise.csv` da V6 e da V7.
 
-A figura 3 mostra o uso e a reserva na carga alta. O HPA reduz a razão de CPU ao dobrar a reserva, e a VPA-A reduz pouco, porque o alvo sobe menos que o uso. A reserva de memória cresce com cada réplica e afasta a razão de 1.
+A figura 3 mostra o uso e a reserva. O HPA reduz a razão de CPU ao dobrar a reserva. A VPA-A reduz menos, de 3,38 para 2,16 no CPU e de 3,95 para 3,21 no I/O, porque o alvo sobe pouco. A reserva de memória cresce com cada réplica e afasta a razão de 1.
 
 ### 3.6 Comparação entre configurações
 
-Na carga alta, as políticas A e B de HPA produzem o mesmo resultado. O p95 difere em 0,8 ms no CPU, 3,8 ms na memória e 1,4 ms no I/O, e a vazão difere menos de 0,1 req/s. A diferença aparece no nível médio e na recuperação.
+Na carga alta, as políticas A e B produzem o mesmo resultado. O p95 difere em 0,8 ms no CPU, 3,8 ms na memória e 1,4 ms no I/O, e a vazão difere menos de 0,1 req/s. A diferença aparece no nível médio e na recuperação, e as primeiras subidas ocorrem no aquecimento, entre 44 s e 154 s.
 
-No CPU médio, A usa quatro réplicas e B usa duas. No I/O alto, B desce antes do fim da carga, e A mantém seis réplicas até a recuperação. O efeito na média de réplicas é 6,0 contra 5,7, sem mudança na latência.
+No CPU médio, A usa quatro réplicas e B usa duas. Na recuperação, B reduz réplicas entre 142 s e 213 s depois do regime e volta a duas. A não reduz e termina a janela com quatro, quatro e seis réplicas. A média do regime no I/O é 6,0 na A e 5,7 na B, sem mudança na latência.
 
 As políticas verticais diferem no que aplicam, não no desempenho. A VPA-A aplica o alvo e reinicia pods, e a VPA-B apenas publica a recomendação. O alvo de CPU do `cpu-workload` sobe de 250m para 296m e 476m nas duas janelas da VPA-A e para 323m e 587m na VPA-B. O p95 das duas não se separa da BASE.
 
 Na aplicação de memória, a VPA-A mantém o alvo em 512Mi, igual ao request, porque o piso da faixa coincide com ele. A VPA-B recomenda 250Mi, abaixo do request, e não aplica. O piso de 512Mi da política A limita o ajuste que o recommender pediria.
 
-O HPA-A troca memória por CPU. Ele reduz a razão de CPU de 3,38 para 2,10 no CPU e de 3,95 para 1,26 no I/O. Em troca, dobra a reserva de memória e leva a razão a 0,11 na aplicação de memória. A VPA-A também amplia a reserva de memória em CPU e I/O, sem alterar a latência.
+O HPA-A troca memória por CPU: reduz a razão de 3,38 para 2,10 no CPU e de 3,95 para 1,26 no I/O. Em troca, dobra a reserva de memória e leva a razão a 0,11 na memória. A VPA-A amplia a reserva de memória sem alterar a latência. A tabela 18 registra a razão em todas as células.
 
 Tabela 18 – Razão entre uso e reserva na carga alta, por aplicação e configuração
 
@@ -468,6 +478,8 @@ A reserva é o request por pod vezes as réplicas médias, e na VPA-A o request 
 
 A H1 previa redução de latência sob carga alta pelo aumento de réplicas. A previsão se confirma nas três aplicações. O p95 cai 67,6%, 50,9% e 86,0%, as réplicas sobem de duas para quatro, quatro e seis, e a vazão chega perto da oferta sem erro novo. O nível médio só mostra o efeito no CPU.
 
+O fator limitante, porém, não foi o teto do contêiner. Os picos por pod ficaram abaixo do limite: 921m de 1000m no CPU, 872m na memória e 427m de 500m no I/O. As células do HPA fecharam no máximo de réplicas com a razão acima de 1, e o ganho medido é um piso sob esse teto (tabela 18).
+
 A H2 previa que o VPA aproximaria requests do uso, sem responder a picos e com risco de reinício. O veredito é parcial. O alvo de CPU do `cpu-workload` se afasta do request inicial, e a VPA-A reinicia pods 12 vezes.
 
 A latência das verticais não se separa da BASE em nenhuma das três aplicações. Na aplicação de memória, o alvo fica em 512Mi, preso ao piso da faixa, e a política B recomenda 250Mi sem aplicar.
@@ -480,7 +492,7 @@ Tabela 19 – Veredito das hipóteses
 
 | Hipótese | Veredito | Evidência |
 | --- | --- | --- |
-| H1 | confirmada | p95 cai 67,6%, 50,9% e 86,0%; réplicas de 2 para 4, 4 e 6; vazão perto da oferta |
+| H1 | confirmada | p95 cai 67,6%, 50,9% e 86,0%; réplicas de 2 para 4, 4 e 6; vazão perto da oferta; picos por pod abaixo do limite e teto no `maxReplicas` |
 | H2 | parcial | alvo de CPU de 250m para 296m e 476m; 12 evicções; p95 e réplicas iguais à BASE |
 | H3 | refutada | HPA corta 50,9% e 86,0% e eleva a vazão em 14,9% e 4,6%; VPA não reduz a latência |
 
@@ -511,6 +523,8 @@ A VM roda sobre OpenStack, no sabor `general.large` e na zona `nova`, e o host f
 A recomendação de CPU do VPA usa uma distribuição com decaimento sobre todo o histórico do objeto. Um objeto novo começa com amostras ociosas, e o alvo pode ficar no piso de `minAllowed` mesmo sob carga. A V3 observou esse efeito em janelas de 240 s, e a V5 o repete em janelas maiores.
 
 As células de nível médio têm uma execução, e as de nível alto têm duas. A variabilidade não é estimada para o nível médio, e a comparação nesse nível é mais sensível a ruído. A ordem das configurações não foi sorteada, e cada bloco rodou em sequência, o que pode confundir efeito de política com deriva do ambiente.
+
+A recuperação de 300 s é igual à janela de estabilização da descida padrão do HPA. A redução da HPA-A, se ocorresse, cairia no fim ou depois da janela, e a ausência de redução é lida como censura à direita, não como estabilização definitiva.
 
 O caminho externo pelo balanceador não é medido em cada célula. A V4 mostrou que ele acrescenta latência ao I/O. A escolha do caminho direto preserva a comparação entre políticas, mas os números não representam a latência que um cliente externo veria. A diferença é registrada como limite de generalização.
 

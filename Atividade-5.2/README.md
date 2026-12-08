@@ -1,7 +1,7 @@
 # Atividade 5.2: provisionamento horizontal e vertical no Kubernetes
 
 Grupo 09 (`daniel-ranya`). Alunos: Daniel Anderson de Souza Silva; Ranya Duran Greco.
-Matrículas: 0126015852-52M; [VERIFICAR: matrícula de Ranya, ausente no modelo de entrega].
+Matrículas: 0126015852-52M; 0126015844-44M.
 
 O modelo de entrega adota a grafia "Rany Duran Grego". Este documento usa a grafia
 das atividades anteriores. [VERIFICAR: grafia adotada no documento final]
@@ -50,10 +50,10 @@ Cada item precisa aparecer no repositório ou no documento de entrega.
 - [x] Comparar as configurações de HPA e VPA e identificar os efeitos de cada mecanismo.
 - [x] Apresentar gráficos e análises do comportamento sob carga.
 - [x] Documentar a metodologia, os cenários, os resultados e as conclusões.
-- [ ] Adicionar ao GitHub todos os manifestos, scripts e configurações utilizados.
+- [x] Adicionar ao GitHub todos os manifestos, scripts e configurações utilizados.
 
-O último item fecha com o commit de Daniel. A árvore já está em `Atividade-5.2/`;
-o `git add` e o `git push` ficam com ele, conforme V9.1.
+O último item foi concluído com o commit da árvore em `Atividade-5.2/`, no
+repositório `k8s-workload-platform`.
 
 ## Matriz de rastreabilidade
 
@@ -101,7 +101,7 @@ da 5.1. O percentual de participação é preenchido diretamente no formulário 
 | E-mail | danielanderson.silva@copin.ufcg.edu.br; ranya.greco@copin.ufcg.edu.br |
 | Identificador do grupo | `daniel-ranya` (grupo 09) |
 | Nome completo | Daniel Anderson de Souza Silva; Ranya Duran Greco |
-| Matrícula | 0126015852-52M; [VERIFICAR: matrícula de Ranya] |
+| Matrícula | 0126015852-52M; 0126015844-44M |
 | Link para o documento | endereço público do documento com configurações, resultados e análises |
 | URL do GitHub | endereço público do repositório do grupo |
 
@@ -152,7 +152,7 @@ demanda. A configuração de referência não tem autoscaling e mantém duas ré
 ### Variáveis
 
 As variáveis independentes são a configuração de provisionamento e o nível de
-demanda. As dependentes são latência p50 e p95, vazão, réplicas máxima e média,
+demanda. As dependentes são latência p50, p95 e p99, vazão, réplicas máxima e média,
 CPU usada e requisitada, memória usada e requisitada, reinícios e eventos de
 escala. As controladas são o tamanho do `/work`, o perfil de carga, a duração de
 cada fase, o caminho de rede e o estado do cluster.

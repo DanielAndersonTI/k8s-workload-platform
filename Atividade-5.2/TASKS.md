@@ -134,7 +134,7 @@ copiado. Entre janelas, o cluster volta às duas réplicas e ao estado da 5.1.
 | V8.5 | Escrever o glossário e o apêndice de comandos | V8.3 | termos definidos e comandos na ordem de uso | concluída |
 | V8.6 | Revisar a escrita | V8.4 | concordância, voz e números com escopo conferidos | concluída |
 | V8.7 | Conferir a matriz de rastreabilidade contra a árvore | V8.6 | cada requisito aponta para artefato existente | concluída |
-| V8.8 | Exportar o PDF e revisar | V8.7 | PDF compila e o texto confere com os dados | pendente (manual: exportar o PDF a partir do Word) |
+| V8.8 | Exportar o PDF e revisar | V8.7 | PDF compila e o texto confere com os dados | pendente (manual: montar o documento a partir de `relatorio-5.2.md` e exportar o PDF) |
 | V8.9 | Conferir o link público do documento | V8.8 | abre sem login e sem pedido de acesso | pendente (manual: após o PDF) |
 
 O texto-base das três seções é `docs/atividade-5.2/relatorio-5.2.md`, em Markdown,
@@ -145,14 +145,14 @@ dele; o PDF e o link público ficam com Daniel.
 
 | ID | Tarefa | Depende de | Concluída quando | Status |
 | --- | --- | --- | --- | --- |
-| V9.1 | Mover manifestos, scripts, dados e figuras para o repositório | V8.8 | conteúdo versionado em `k8s-workload-platform` | concluída (árvore em `Atividade-5.2/`; `git add` e commit manuais) |
+| V9.1 | Mover manifestos, scripts, dados e figuras para o repositório | V8.8 | conteúdo versionado em `k8s-workload-platform` | concluída (árvore publicada em `Atividade-5.2/`; commit de Daniel) |
 | V9.2 | Atualizar o README do repositório | V9.1 | a 5.2 aparece na estrutura e no uso | concluída |
 | V9.3 | Conferir que não há credenciais nem dados sensíveis | V9.1 | busca por senha, token e chave sem resultado | concluída |
 | V9.4 | Restaurar o ambiente e registrar o estado final | V5.10, V9.1 | seis pods `Running` e três URLs em 200 | concluída |
 | V9.5 | Responder ao formulário | V8.9 | todos os campos preenchidos, com links públicos | pendente (manual: Daniel) |
 | V9.6 | Ensaiar a demonstração e cronometrar | V9.1 | HPA e VPA demonstrados uma vez | pendente (manual: ensaio em sala) |
 | V9.7 | Preparar o roteiro de reserva da demonstração | V9.6 | evidências e gráficos separados para uso sem cluster | pendente (manual: depende do ensaio) |
-| V9.8 | Fazer o push final e conferir os links | V9.5 | repositório e documento acessíveis sem login | pendente (manual: push de Daniel) |
+| V9.8 | Fazer o push final e conferir os links | V9.5 | repositório e documento acessíveis sem login | pendente (manual: push final de Daniel, depois do formulário) |
 
 ## V10: demonstração em sala
 

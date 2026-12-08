@@ -1,17 +1,19 @@
 V9.3 - Varredura de credenciais
-Data UTC: 2026-12-08T17:25:06Z
-Commit de referencia: aaf3f45 (branch main)
-Escopo: diretorio de trabalho completo, incluindo a arvore nao rastreada
-Atividade-5.2/ (33 entradas em git status), nomes de arquivo e historico de
-commits do repositorio k8s-workload-platform.
+Data UTC: 2026-12-08T21:45:00Z (revisao antes do commit final; a primeira
+varredura foi em 2026-12-08T17:25:06Z)
+Commit de referencia: 2faf4c5 (branch main), com quatro arquivos revisados
+na arvore de trabalho
+Escopo: conteudo do repositorio k8s-workload-platform, nomes de arquivo e
+historico de commits. O diretorio .git entra apenas nos comandos de historico;
+os hooks locais nao sao versionados.
 
 COMANDOS EQUIVALENTES
 
   cd k8s-workload-platform
-  grep -RInE "BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY" .
-  grep -RInEi "(password|passwd|senha)[[:space:]]*[:=]" .
-  grep -RInEi "(token|secret|api[_-]?key)[[:space:]]*[:=]" .
-  grep -RInE "adminPass|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}" .
+  grep -RInE "BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY" . --exclude-dir=.git
+  grep -RInEi "(password|passwd|senha)[[:space:]]*[:=]" . --exclude-dir=.git
+  grep -RInEi "(token|secret|api[_-]?key)[[:space:]]*[:=]" . --exclude-dir=.git
+  grep -RInE "adminPass|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}" . --exclude-dir=.git
   find . -type f \( -name "docker.env" -o -name "clouds.yaml" \
     -o -name "openrc.sh" -o -name "session.env" -o -name "*.pem" \
     -o -name "*.key" \) -print
@@ -20,19 +22,25 @@ COMANDOS EQUIVALENTES
 
 RESULTADO POR VERIFICACAO
 
-  Chave privada no conteudo ................ nenhum arquivo; a unica linha com
-                                             a expressao e o comando deste
-                                             proprio registro
+  Chave privada no conteudo ................ nenhum arquivo fora deste
+                                             registro; a unica linha com a
+                                             expressao e o comando acima
   Atribuicao de senha ...................... nenhuma ocorrencia
   Atribuicao de token, secret ou API key ... oito linhas em oito arquivos, todas
                                              sem valor (ver abaixo)
-  adminPass ................................ cinco mencoes textuais, sem valor
+  adminPass ................................ quatro mencoes textuais fora deste
+                                             registro, sem valor
   Chaves de nuvem e de provedor ............ nenhuma ocorrencia
   docker.env, clouds.yaml, openrc.sh,
   session.env, *.pem, *.key ................ nenhum arquivo, inclusive em
                                              Atividade-5.2/
   Arquivos sensiveis removidos no historico  nenhum
-  Chaves privadas no historico ............. nenhum commit
+  Chaves privadas no historico ............. o comando -S devolve o commit
+                                             2faf4c5, que publicou este registro;
+                                             a ocorrencia e a linha de comando
+                                             acima, nao material de chave. Antes
+                                             do commit deste arquivo o mesmo
+                                             comando nao retornava nada
   docker.env.example ....................... apenas marcadores, token vazio
   .gitignore da raiz ....................... cobre docker.env, .env, clouds.yaml,
                                              *openrc*.sh, session.env, vdi.env,
@@ -40,7 +48,7 @@ RESULTADO POR VERIFICACAO
 
 OCORRENCIAS DE TOKEN, SECRET OU API KEY
 
-As oito linhas nao contem credencial:
+As oito linhas nao contem credencial e sao as mesmas do registro anterior:
 
   README.md:142 ............................ "needs a Docker Hub token", texto
   docker.env.example:6 ..................... DOCKERHUB_TOKEN=, valor vazio
@@ -53,16 +61,16 @@ As oito linhas nao contem credencial:
     admission-controller-deployment.yaml:63  secret: secretName, referencia ao
                                              Secret vpa-tls-certs
 
-As cinco ocorrencias em Atividade-5.2/ sao nomes de campo da API do Kubernetes
-ou referencias a objeto, nao valores.
+Linhas deste proprio registro tambem casam com a expressao, porque descrevem os
+campos acima; nenhuma contem valor.
 
 MENCOES VERIFICADAS DE adminPass
 
-Tres mencoes estao em docs/execucao-atividade5/T2.3.md,
-docs/evidencias/T2.3-vm-show.txt e docs/evidencias/README.md. As duas primeiras
-registram que o campo foi omitido; a terceira descreve a regra de sanitizacao.
-Outras duas estao em Atividade-5.2/docs/atividade-5.2/V9.1-publicacao.md e neste
-registro, como descricao do criterio. Nenhuma linha contem o valor do campo.
+Quatro mencoes estao em docs/execucao-atividade5/T2.3.md,
+docs/evidencias/T2.3-vm-show.txt, docs/evidencias/README.md e
+Atividade-5.2/docs/atividade-5.2/V9.1-publicacao.md. As mencoes registram que o
+campo foi omitido ou descrevem a regra de sanitizacao. Este registro tambem cita
+o termo, como descricao do criterio. Nenhuma linha contem o valor do campo.
 
 LIMPEZA PENDENTE
 
